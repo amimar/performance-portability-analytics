@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Performance Portability Analytics — v39 Integrated</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f5;font:14px Arial,Helvetica,sans-serif;color:#172033}.shell{display:flex;max-width:1550px;margin:15px auto;min-height:650px;background:white;border:1px solid #dce2ea;border-radius:11px;overflow:hidden}.side{width:225px;flex-shrink:0;background:#f0f2f6;border-right:1px solid #dce1e9;padding:15px;display:flex;flex-direction:column;gap:17px}.main{flex:1;min-width:0;padding:15px}.side label{display:block;font-size:12px;font-weight:bold;margin:0 0 6px}.side select,.side textarea,.side button{width:100%;font:13px Arial;padding:9px;background:white;color:#172033;border:1px solid #cbd3df;border-radius:7px}.side button{cursor:pointer}.side .primary{background:#ff4b4b;color:white;border:0;font-weight:bold}.help{font-size:11px;color:#64748b;line-height:1.5;overflow-wrap:anywhere}.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.panel{min-width:0;border:1px solid #dce1e9;border-radius:9px;padding:12px;background:white;overflow:hidden}.panel h3{text-align:center;font-size:13px;margin:0 0 10px}.single{max-width:1200px;margin:auto}.note{text-align:center;font-size:12px;color:#475569;line-height:1.45;margin:8px 0}svg{width:100%;height:auto;display:block}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px 6px;border-bottom:1px solid #e5e7eb;text-align:left}
+.bar-panel{padding:8px}.bar-shell{width:100%;overflow-x:auto;overflow-y:hidden;cursor:zoom-in;border-radius:5px}.bar-shell:focus-visible{outline:3px solid #2563eb;outline-offset:-3px}.bar-chart{width:var(--chart-width,1010px);min-width:var(--chart-width,1010px);padding:12px 4px 6px;background:white}.bar-chart-title{text-align:center;font-size:18px;font-weight:700;margin-bottom:16px}.bar-toprow{display:grid;grid-template-columns:58px minmax(0,1fr)}.bar-leftmargin{position:relative}.bar-ytitle{position:absolute;top:70px;bottom:9px;left:0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:15px;white-space:nowrap}.bar-models{display:grid;gap:8px;grid-template-columns:repeat(var(--models),minmax(0,1fr))}.bar-model{min-width:0;text-align:center}.bar-modelhead{height:90px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;white-space:nowrap}.bar-modelname{font-weight:700;font-size:16px}.bar-summary{font-size:clamp(11.7px,1.521vw,16.9px);font-weight:700;letter-spacing:-.1px}.bar-summary+.bar-summary{margin-top:-2px}.bar-plotline{height:310px;display:flex;align-items:flex-end;position:relative;border-bottom:1px solid #aab4be;background-color:#e2e4e8;background-image:repeating-linear-gradient(to top,#e3e6eb 0 1px,transparent 1px calc(100% / 5.25)),repeating-linear-gradient(to right,#edf0f3 0 1px,transparent 1px 18px)}.bar-bars{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(1px,.35vw,5px);padding:0 4px}.bar-rect{position:relative;width:clamp(12px,2.4vw,31px);min-width:0;min-height:0;flex:0 1 31px;transition:filter .15s}.bar-rect:hover{filter:brightness(.9)}.bar-value{position:absolute;top:8px;left:50%;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap;font-size:clamp(14px,1.43vw,19.5px);font-weight:700;color:#171717}.bar-ticks{position:absolute;top:0;bottom:0;left:-43px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:11px;color:#6b7280;width:33px;pointer-events:none}.bar-xname{text-align:center;font-weight:700;font-size:15px;margin:12px 0 8px}.bar-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:13px 22px;margin-top:13px}.bar-legenditem{display:flex;align-items:center;gap:5px;font-size:14px}.bar-swatch{width:17px;height:17px;flex-shrink:0}.bar-hint{text-align:center;font-size:11px;color:#64748b;margin:10px 0 4px}
+.viewer[hidden]{display:none!important}.viewer{position:fixed;inset:0;z-index:10000;background:rgba(14,23,37,.88);display:flex;flex-direction:column;padding:12px}.viewer-controls{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;color:white;font-size:13px;margin-bottom:10px;flex:none}.viewer-controls button{width:auto;border:1px solid #d1d5db;background:white;color:#172033;border-radius:7px;padding:9px 13px;font:600 13px Arial;cursor:pointer}.viewer-controls button[aria-pressed="true"]{background:#dbeafe;border-color:#60a5fa}.viewer-surface{position:relative;flex:1;min-height:0;overflow:auto;cursor:zoom-out;display:flex;justify-content:flex-start;align-items:flex-start}.viewer-stage{position:relative;flex:0 0 auto;margin:0 auto;cursor:zoom-out}.viewer-stage .bar-chart{background:white;border-radius:7px;transform-origin:top left;box-shadow:0 2px 18px #0004}.viewer-hint{color:#dbe4f0;font-size:12px;text-align:center;margin-top:8px;flex:none}
+@media(max-width:650px){body{background:white}.shell{margin:0;border:0}.side{width:160px;padding:9px}.main{padding:6px}.dash{grid-template-columns:1fr}}
+#export-pdf,#export-eps,#export-r{display:none!important}#export-format:disabled{background:#eceff3;color:#667085;cursor:not-allowed}
+
+/* Approved standalone heatmap v2: platform rows, model columns */
+.heat-shell{width:100%;overflow-x:auto;cursor:zoom-in;border-radius:6px;outline-offset:-3px}
+.heat-shell:focus-visible{outline:3px solid #2563eb}
+.heat-shell svg{display:block;width:auto;max-width:none;height:auto;background:white}
+.heat-hint{font-size:11px;color:#64748b;text-align:center;margin:9px 0 3px}
+.viewer-stage svg.heat-enlarged{display:block;width:auto;max-width:none;height:auto;background:#fff;transform-origin:top left;border-radius:7px}
+
+/* Bubble Scatterplot Prototype v8, scoped to the integrated application. */
+.bubble-v8{font-family:Arial,Helvetica,sans-serif;color:#182334}
+.bubble-v8 .bubble-toolbar{display:flex;justify-content:flex-end;gap:10px;margin:4px 0 9px}
+.bubble-v8 .bubble-toolbar button{border:1px solid #bdc9d9;background:white;color:#172033;border-radius:7px;padding:9px 12px;font:600 13px Arial;cursor:pointer}
+.bubble-v8 .bubble-status{color:#64748b;font-size:12px;line-height:1.55;margin:5px 0}
+.bubble-v8 .bubble-plot{margin:8px 0 10px;border:1px solid #e2e8f0;border-radius:10px;padding:16px 12px;overflow:hidden}
+.bubble-v8 .heading{text-align:center;font-size:19px;font-weight:700}
+.bubble-v8 .subtitle{text-align:center;font-weight:700;font-size:14px;margin-top:6px;color:#334155}
+.bubble-v8 .bubble-plot svg{width:100%;display:block;max-height:690px;cursor:zoom-in}
+.bubble-v8 svg [data-drag-model]{cursor:grab;touch-action:none}
+.bubble-v8 svg [data-drag-model].dragging{cursor:grabbing}
+.bubble-v8 .legend-note{font-size:12px;color:#64748b;text-align:center;margin-top:7px}
+.bubble-v8 .bubble-stats{overflow-x:auto;margin-top:15px}
+.bubble-v8 .bubble-stats[hidden]{display:none}
+.bubble-v8 .bubble-stats table{width:100%;border-collapse:collapse;font-size:13px}
+.bubble-v8 .bubble-stats th,.bubble-v8 .bubble-stats td{text-align:left;padding:8px 10px;border-bottom:1px solid #e2e8f0}
+.bubble-v8 .bubble-stats th{background:#f8fafc}
+.bubble-v8 .footnote{font-size:12px;color:#536579;margin-top:12px;line-height:1.55}
+.bubble-v8 .footnote[hidden]{display:none}
+.bubble-v8 .bubble-viewer[hidden]{display:none!important}
+.bubble-v8 .bubble-viewer{position:fixed;inset:0;z-index:99999;background:rgba(9,15,27,.89);padding:15px;display:flex;flex-direction:column}
+.bubble-v8 .vc{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.bubble-v8 .vc button{border:1px solid #d2d9e4;border-radius:7px;padding:9px 14px;cursor:pointer;font-weight:700;background:white;color:#172033}
+.bubble-v8 .vc button[aria-pressed=true]{background:#bfdbfe}
+.bubble-v8 .stage{display:flex;flex:1;min-height:0;overflow:auto;justify-content:center;align-items:flex-start}
+.bubble-v8 .stage svg{background:#fff;display:block;cursor:zoom-out;border-radius:7px;box-shadow:0 3px 24px #0008}
+.bubble-v8 .viewnote{text-align:center;color:#e2e8f0;font-size:12px;margin-top:10px}
+
+</style></head><body>
+<div class="shell"><aside class="side">
+<div style="font-weight:700;font-size:17px;line-height:1.35">Performance Portability Analytics</div>
+<div><label>Input</label><select id="input"><option value="excel">Excel file</option><option value="csv">CSV file (offline)</option><option value="manual">Manual Table</option></select><button id="choose" style="margin-top:8px">Choose data file...</button><input id="file" type="file" accept=".xlsx,.xls,.csv" hidden><div id="filename" class="help" style="margin-top:8px">test.xlsx — example loaded</div></div>
+<div><label>Select output</label><select id="output"><option value="all">All (2 × 2 Dashboard)</option><option value="heatmap">Heatmap</option><option value="bar" selected>Bar chart</option><option value="bubble">Bubble scatterplot</option></select></div>
+<div class="export-section"><label for="export-format">Export Plot</label><select id="export-format" aria-label="Export current plot"><option value="">Choose format...</option><option value="pdf">PDF</option><option value="eps">EPS</option><option value="r">R / ggplot2 (.R)</option></select><button type="button" id="export-r" hidden>Download R script</button><button type="button" id="export-pdf" hidden>Download PDF</button><button type="button" id="export-eps" hidden>Download EPS</button><div id="export-status" class="help" aria-live="polite" style="margin-top:7px">Vector export of the selected Bar chart.</div></div>
+<div style="border-top:1px solid #d1d5db;padding-top:13px"><label>Customize Visualization</label><textarea id="prompt" rows="5" placeholder="Use the vibrant palette."></textarea><button id="apply" class="primary" style="margin-top:8px">Apply changes</button><button id="reset" style="margin-top:6px">Reset visualization</button><div id="feedback" class="help" style="margin-top:8px">Plot-related instructions only.</div></div>
+<div style="border-top:1px solid #d1d5db;padding-top:12px"><b style="font-size:12px">Session preservation</b><div id="storage" class="help">Checking...</div></div><div id="status" class="help" style="white-space:pre-wrap"></div>
+</aside><main class="main"><div id="content"></div></main></div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Enlarged visualization" hidden><div class="viewer-controls"><button id="fit" aria-pressed="true">Fit to screen</button><button id="original" aria-pressed="false">Original size</button><button id="close">Close ×</button></div><div class="viewer-surface" id="surface"><div class="viewer-stage" id="stage"></div></div><div class="viewer-hint">Click chart or background to close · Press Esc to close</div></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',KEY='ppa-v37-session';
+const sample={app:'BableStream',efficiencyType:'',models:['SYCL','Kokkos','RAJA','OpenMP','OpenACC'],platforms:['V100','A100','H100'],values:[[69,68,77],[62,65,81],[62,65,80],[69,64,40],[69,90,74]]};
+const set2=['#66c2a5','#fc8d62','#8da0cb','#e78ac3','#a6d854','#ffd92f','#e5c494','#b3b3b3'];
+const palettes={default:['#56b69e','#f28b62','#8298c5','#d078b6','#a4c64e'],vibrant:['#ef4444','#3b82f6','#10b981','#a855f7','#f59e0b'],blue:['#2563eb','#60a5fa','#1d4ed8','#38bdf8','#6366f1'],grayscale:['#374151','#6b7280','#9ca3af','#4b5563','#a3a3a3']};
+const defaults=()=>({palette:'default',font:12,scale:1,padding:1,grid:true,labels:true,legend:true,background:'white'});
+let data=sample,settings=defaults(),filename='test.xlsx — example loaded',storageOK=false,xlsxLoader=null;
+const fmt=(v,n=3)=>Number(v.toFixed(n)).toString(),percent=v=>fmt(v,2)+'%',color=i=>palettes[settings.palette][i%palettes[settings.palette].length];
+function efficiencyLabel(){const raw=String(data.efficiencyType||'').trim();if(!raw)return'Efficiency (%)';const normalized=raw.replace(/\s*\(%\)\s*$/,'').trim();if(!normalized)return'Efficiency (%)';return /\befficienc(?:y|ies)\b/i.test(normalized)?normalized+' (%)':normalized+' Efficiency (%)';}
+
+function el(parent,tag,cls='',text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=String(text);parent.appendChild(e);return e;}
+function svg(parent,tag,attrs={},txt){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=String(txt);parent.appendChild(e);return e;}
+function chart(parent,w,h,label){return svg(parent,'svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});}
+function panel(parent,title,compact){const p=el(parent,'section','panel'+(compact?'':' single'));if(title)el(p,'h3','',title);return p;}
+function note(parent,text){el(parent,'p','note',text);}
+function valid(d){return !!(d&&typeof d.app==='string'&&Array.isArray(d.models)&&d.models.length>0&&d.models.length<=100&&Array.isArray(d.platforms)&&d.platforms.length>0&&d.platforms.length<=100&&Array.isArray(d.values)&&d.values.length===d.models.length&&d.values.every(r=>Array.isArray(r)&&r.length===d.platforms.length&&r.every(v=>v===null||(Number.isFinite(v)&&v>=0&&v<=100))));}
+function metrics(){return data.models.map((name,index)=>{const row=data.values[index];if(row.some(v=>v===null))return{name,index,complete:false};const vals=row.map(v=>v/100),A=vals.reduce((a,v)=>a+v,0)/vals.length,sd=Math.sqrt(vals.reduce((a,v)=>a+(v-A)**2,0)/vals.length),P=Math.max(0,Math.min(1,1-2*sd)),R=Math.max(0,Math.min(1,1-Math.hypot(1-A,1-P)/Math.sqrt(2)));return{name,index,complete:true,A,P,R};});}
+function save(){if(!storageOK)return;try{sessionStorage.setItem(KEY,JSON.stringify({data,settings,filename,output:$('output').value,prompt:$('prompt').value}));$('storage').textContent='Session saved automatically.';}catch(e){storageOK=false;$('storage').textContent='Session storage unavailable.';}}
+function status(){$('filename').textContent=filename;$('status').textContent=data.app+'\n'+data.models.length+' programming models (rows)\n'+data.platforms.length+' hardware platforms (columns)\n'+metrics().filter(v=>v.complete).length+' complete EPD profiles'+'\n'+efficiencyLabel();}
+function restore(){try{sessionStorage.setItem('ppa-check','1');sessionStorage.removeItem('ppa-check');storageOK=true;const raw=sessionStorage.getItem(KEY)||sessionStorage.getItem('ppa-v33-session')||sessionStorage.getItem('ppa-v25-session');if(raw){const s=JSON.parse(raw);if(valid(s.data))data=s.data;if(s.settings){settings={...defaults(),...s.settings};if(!palettes[settings.palette])settings.palette='default';}filename=String(s.filename||filename);if(['all','heatmap','bar','bubble'].includes(s.output))$('output').value=s.output;if(typeof s.prompt==='string')$('prompt').value=s.prompt;$('storage').textContent='Previous session restored.';}else $('storage').textContent='Automatic session saving enabled.';}catch(e){storageOK=false;$('storage').textContent='Storage unavailable in this browser.';}status();render();}
+function readXLSX(){if(window.XLSX)return Promise.resolve(window.XLSX);if(xlsxLoader)return xlsxLoader;xlsxLoader=new Promise((resolve,reject)=>{const urls=['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'];let i=0;function next(){if(i>=urls.length){reject(Error('Excel library unavailable. Connect to the Internet or import a CSV file instead.'));return;}const s=document.createElement('script');s.src=urls[i++];s.onload=()=>window.XLSX?resolve(window.XLSX):next();s.onerror=next;document.head.appendChild(s);}next();});return xlsxLoader;}
+function parseTable(label,getValue,maxR,maxC){const platforms=[],models=[];for(let c=1;c<=maxC;c++)if(label(1,c))platforms.push({c,name:label(1,c)});for(let r=2;r<=maxR;r++)if(label(r,0))models.push({r,name:label(r,0)});if(!models.length||!platforms.length)throw Error('Expected platforms from B2 and models from A3.');if(models.length>100||platforms.length>100)throw Error('Maximum table size 100 × 100.');const next={app:label(0,0)||'Application',efficiencyType:label(0,2),rankingTitle:label(0,5)||'Euclidean Pareto Distance (EPD) Ranking Function',models:models.map(m=>m.name),platforms:platforms.map(p=>p.name),values:models.map(m=>platforms.map(p=>getValue(m.r,p.c))),rawValues:models.map(m=>platforms.map(p=>label(m.r,p.c)))};if(!valid(next)||!next.values.some(row=>row.some(v=>v!==null)))throw Error('No valid efficiencies found.');return next;}
+function numeric(q,percentFormatted=false){if(q===undefined||q===null||String(q).trim()==='')return null;let v=Number(q);if(!Number.isFinite(v)){const m=String(q).trim().match(/^\*?([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*%?$/);if(!m)return null;v=Number(m[1]);}if(percentFormatted)v*=100;return v>=0&&v<=100?v:null;}
+function csvRows(s){const rows=[];let row=[],field='',quoted=false;for(let i=0;i<s.length;i++){const c=s[i];if(quoted){if(c==='"'&&s[i+1]==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}else if(c==='"')quoted=true;else if(c===','){row.push(field);field='';}else if(c==='\r'||c==='\n'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(field);rows.push(row);row=[];field='';}else field+=c;}row.push(field);rows.push(row);return rows;}
+$('choose').addEventListener('click',()=>$('file').click());$('input').addEventListener('change',()=>{if($('input').value==='manual'){$('status').textContent='Manual Table is not yet implemented.';$('input').value='excel';return;}$('file').accept=$('input').value==='csv'?'.csv':'.xlsx,.xls';});
+$('output').addEventListener('change',()=>{closeViewer();render();save();});$('prompt').addEventListener('input',save);
+$('file').addEventListener('change',async()=>{const file=$('file').files?.[0];if(!file)return;$('status').textContent='Reading data file...';try{let next;if(file.name.toLowerCase().endsWith('.csv')){const rows=csvRows(await file.text());const label=(r,c)=>String(rows[r]?.[c]??'').trim();next=parseTable(label,(r,c)=>numeric(rows[r]?.[c]),rows.length-1,Math.max(0,...rows.map(r=>r.length))-1);}else{const X=await readXLSX(),wb=X.read(await file.arrayBuffer(),{type:'array',cellNF:true}),sh=wb.Sheets[wb.SheetNames[0]];if(!sh)throw Error('Worksheet not found.');const range=X.utils.decode_range(sh['!ref']||'A1'),cell=(r,c)=>sh[X.utils.encode_cell({r,c})],label=(r,c)=>{const q=cell(r,c);return q?String(q.w??q.v??'').trim():'';};next=parseTable(label,(r,c)=>{const q=cell(r,c);return q?numeric(q.v,String(q.z||'').includes('%')):null;},range.e.r,range.e.c);}data=next;filename=file.name;closeViewer();status();render();save();}catch(e){$('status').textContent='File error: '+e.message;}});
+function heatCell(raw, numericValue){
+ const valueText=String(raw??'').trim();
+ if(!valueText || /^NA$/i.test(valueText)){
+  return numericValue!==null&&Number.isFinite(numericValue)?{kind:'observed',value:numericValue,label:fmt(numericValue,2)+'%'}:{kind:'missing',value:null,label:''};
+ }
+ if(/^X$/i.test(valueText))return{kind:'structural',value:null,label:'X'};
+ const match=valueText.match(/^(\*)?(\d+(?:\.\d+)?|\.\d+)\s*%?$/);
+ if(!match){
+  return numericValue!==null&&Number.isFinite(numericValue)?{kind:'observed',value:numericValue,label:fmt(numericValue,2)+'%'}:{kind:'missing',value:null,label:''};
+ }
+ const v=Number(match[2]);if(!(v>=0&&v<=100))return{kind:'missing',value:null,label:''};
+ return{kind:match[1]?'imputed':'observed',value:v,label:(match[1]?'*':'')+fmt(v,2)+'%'};
+}
+function heatColor(v){
+ if(v===null)return'#333333';
+ return'rgb('+[70,130,180].map(c=>Math.round(255*(1-v/100)+c*v/100)).join(',')+')';
+}
+function heatmap(parent,compact){
+ const p=panel(parent,'',compact),rowCount=data.platforms.length,colCount=data.models.length;
+ const cellW=Math.max(100,Math.min(124,820/Math.max(1,colCount)));
+ const cellH=Math.max(46,Math.min(54,740/Math.max(1,rowCount)));
+ const valueFont=24,labelFont=16, maxPlatform=Math.max(...data.platforms.map(v=>String(v).length*labelFont*.57));
+ const left=Math.max(178,maxPlatform+23),top=124,bottom=38,legendW=205;
+ const matrixW=cellW*colCount,matrixH=cellH*rowCount;
+ const width=Math.ceil(left+matrixW+legendW+12),height=Math.ceil(top+matrixH+bottom);
+ const shell=el(p,'div','heat-shell');shell.tabIndex=0;shell.setAttribute('role','button');shell.setAttribute('aria-label','Click to enlarge heatmap');
+ const g=svg(shell,'svg',{xmlns:NS,width,height,viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':'Efficiency heatmap: '+data.app});
+ svg(g,'rect',{width,height,fill:'#fff'});
+ svg(g,'text',{x:left+matrixW/2,y:37,'font-size':23,'font-family':'Arial, sans-serif','font-weight':600,'text-anchor':'middle',fill:'#111'},data.app+' Heatmap');
+ svg(g,'text',{x:left+matrixW/2,y:79,'font-size':19.5,'font-weight':700,'text-anchor':'middle',fill:'#334155'},efficiencyLabel());
+ data.models.forEach((model,j)=>svg(g,'text',{x:left+(j+.5)*cellW,y:top-16,'font-size':16,'font-weight':700,'text-anchor':'middle',fill:'#334155'},model));
+ data.platforms.forEach((platform,i)=>{
+  const y=top+i*cellH;
+  svg(g,'text',{x:left-12,y:y+cellH/2+5,'font-size':labelFont,'font-weight':700,'text-anchor':'end',fill:'#334155'},platform);
+  data.models.forEach((model,j)=>{
+   const raw=data.rawValues?.[j]?.[i],cell=heatCell(raw,data.values[j][i]),x=left+j*cellW;
+   const rect=svg(g,'rect',{x,y,width:cellW,height:cellH,fill:heatColor(cell.value),stroke:'#fff','stroke-width':1.6});
+   svg(rect,'title',{},model+' / '+platform+': '+(cell.label||'missing'));
+   if(cell.label)svg(g,'text',{x:x+cellW/2,y:y+cellH/2+valueFont*.35,'font-size':valueFont,'font-weight':cell.kind==='imputed'?700:400,'text-anchor':'middle',fill:cell.kind==='structural'?'#fff':'#080808'},cell.label);
+  });
+ });
+ const lx=left+matrixW+32,ly=top+Math.max(30,(matrixH-300)/2),gradientHeight=Math.min(270,matrixH-75);
+ const defs=svg(g,'defs'),gradient=svg(defs,'linearGradient',{id:'ppa-v33-heat-gradient',x1:0,y1:1,x2:0,y2:0});
+ svg(gradient,'stop',{offset:'0%','stop-color':'#fff'});svg(gradient,'stop',{offset:'100%','stop-color':'#4682b4'});
+ svg(g,'text',{x:lx,y:ly-13,'font-size':14,'font-weight':700,fill:'#334155'},efficiencyLabel());
+ svg(g,'rect',{x:lx,y:ly,width:22,height:gradientHeight,fill:'url(#ppa-v33-heat-gradient)'});
+ [0,25,50,75,100].forEach(tick=>{const y=ly+gradientHeight*(1-tick/100);svg(g,'line',{x1:lx+22,y1:y,x2:lx+28,y2:y,stroke:'#64748b'});svg(g,'text',{x:lx+35,y:y+4,'font-size':12,fill:'#475569'},tick);});
+ svg(g,'rect',{x:lx,y:ly+gradientHeight+14,width:15,height:15,fill:'#333'});
+ svg(g,'text',{x:lx+22,y:ly+gradientHeight+27,'font-size':12,fill:'#334155'},'Missing / X');
+ if(data.rawValues?.some(row=>row.some(raw=>/^\*/.test(String(raw).trim()))))svg(g,'text',{x:lx,y:ly+gradientHeight+54,'font-size':11,fill:'#475569'},'* = imputed');
+ shell.addEventListener('click',()=>openViewer('heatmap'));
+ shell.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openViewer('heatmap');}});
+ el(p,'div','heat-hint','Click heatmap to enlarge · Fit to screen / Original size');
+}
+function bars(parent,compact){const p=panel(parent,'',compact);p.classList.add('bar-panel');const shell=el(p,'div','bar-shell');shell.tabIndex=0;shell.setAttribute('role','button');shell.setAttribute('aria-label','Open enlarged bar chart');const ch=el(shell,'div','bar-chart');ch.style.setProperty('--chart-width',(190*data.models.length+60)+'px');shell.addEventListener('click',()=>openViewer('bar'));shell.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openViewer('bar');}});el(ch,'div','bar-chart-title',data.app+' Bar Chart');const top=el(ch,'div','bar-toprow'),left=el(top,'div','bar-leftmargin');el(left,'div','bar-ytitle',efficiencyLabel());const area=el(top,'div'),models=el(area,'div','bar-models');models.style.setProperty('--models',data.models.length);const results=metrics();data.models.forEach((name,i)=>{const model=el(models,'div','bar-model'),head=el(model,'div','bar-modelhead');el(head,'div','bar-modelname',name);el(head,'div','bar-summary','Performance = '+(results[i].complete?percent(results[i].A*100):'N/A'));el(head,'div','bar-summary','Portability = '+(results[i].complete?percent(results[i].P*100):'N/A'));const plot=el(model,'div','bar-plotline');if(!settings.grid)plot.style.backgroundImage='none';if(i===0){const axis=el(plot,'div','bar-ticks');[100,80,60,40,20,0].forEach(t=>el(axis,'span','',t));}const row=el(plot,'div','bar-bars');data.platforms.forEach((platform,j)=>{const v=data.values[i][j];if(v===null)return;const rect=el(row,'div','bar-rect');rect.style.height=v/105*100+'%';rect.style.backgroundColor=set2[j%set2.length];rect.title=name+' / '+platform+': '+percent(v);if(settings.labels)el(rect,'span','bar-value',percent(v));});});el(ch,'div','bar-xname','Architectures');if(settings.legend){const legend=el(ch,'div','bar-legend');data.platforms.forEach((platform,j)=>{const item=el(legend,'span','bar-legenditem'),sw=el(item,'span','bar-swatch');sw.style.backgroundColor=set2[j%set2.length];el(item,'span','',platform);});}el(p,'div','bar-hint','Click chart to enlarge · Fit to screen / Original size');}
+const viewer=$('viewer'),stage=$('stage'),surface=$('surface');let mode='fit',naturalWidth=1010,naturalHeight=550,previousFocus=null,viewerKind='bar';
+function openViewer(kind='bar'){
+ const source=kind==='heatmap'?document.querySelector('.heat-shell svg'):document.querySelector('.bar-shell .bar-chart');
+ if(!source)return;viewerKind=kind;previousFocus=document.activeElement;stage.replaceChildren();
+ const copy=source.cloneNode(true);stage.appendChild(copy);
+ if(kind==='heatmap'){
+  naturalWidth=Number(source.getAttribute('width'))||source.getBoundingClientRect().width;
+  naturalHeight=Number(source.getAttribute('height'))||source.getBoundingClientRect().height;
+  copy.classList.add('heat-enlarged');copy.style.width=naturalWidth+'px';copy.style.height=naturalHeight+'px';
+ }else{
+  naturalWidth=source.offsetWidth;naturalHeight=source.offsetHeight;
+  copy.style.width=naturalWidth+'px';copy.style.minWidth='0';
+ }
+ viewer.hidden=false;mode='fit';applyViewMode();$('close').focus();
+}
+function applyViewMode(){
+ if(viewer.hidden)return;const copy=stage.firstElementChild;if(!copy)return;
+ let scale=1;
+ if(mode==='fit')scale=Math.min(1,Math.max(100,surface.clientWidth-20)/naturalWidth,Math.max(100,surface.clientHeight-20)/naturalHeight);
+ copy.style.transform='scale('+scale+')';stage.style.width=naturalWidth*scale+'px';stage.style.height=naturalHeight*scale+'px';
+ surface.scrollLeft=0;surface.scrollTop=0;
+ $('fit').setAttribute('aria-pressed',String(mode==='fit'));
+ $('original').setAttribute('aria-pressed',String(mode==='original'));
+}
+function closeViewer(){if(viewer.hidden)return;viewer.hidden=true;stage.replaceChildren();if(previousFocus&&previousFocus.isConnected)previousFocus.focus();}
+$('fit').addEventListener('click',()=>{mode='fit';applyViewMode();});$('original').addEventListener('click',()=>{mode='original';applyViewMode();});$('close').addEventListener('click',closeViewer);surface.addEventListener('click',closeViewer);document.addEventListener('keydown',ev=>{if(!viewer.hidden&&ev.key==='Escape')closeViewer();});window.addEventListener('resize',()=>{if(!viewer.hidden)applyViewMode();});
+
+// Integrated from the approved Bubble Scatterplot Prototype v8, without its independent input controls.
+function initBubbleV8(host, incoming){
+ 'use strict';
+ const $=id=>host.querySelector('#bv8-'+id),NS='http://www.w3.org/2000/svg';
+ let data=incoming,viewMode='fit',useAutomaticSeparation=true;
+ const manualOffsets=new Map();
+ let draggingNow=false,suppressNextClick=false;
+const palette=['#ce42d5','#ef716a','#27abea','#19b88b','#b1ad15','#9467bd','#ff7f0e','#6a91ae','#d56b82','#3ca08b'];
+function effLabel(s){s=String(s??'').trim();if(!s)return'Efficiency (%)';if(/efficiency/i.test(s))return s.includes('%')?s:s.replace(/\s*\(\s*\)\s*$/,'')+' (%)';return s+' Efficiency (%)';}
+function number(x,d=3){return Number(x.toFixed(d)).toString();}
+function svg(parent,tag,a={},text){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;parent.appendChild(e);return e;}
+function scoreRows(){return data.models.map((name,i)=>{
+ const vals=data.values[i].filter(v=>Number.isFinite(v)),count=vals.length;
+ // As in the approved v37 implementation, incomplete rows have no EPD rank.
+ if(count!==data.platforms.length)return{name,index:i,valid:false,count};
+ const A=vals.reduce((a,b)=>a+b,0)/count/100;
+ const sigma=Math.sqrt(vals.reduce((a,v)=>a+(v/100-A)**2,0)/count);
+ const P=Math.max(0,Math.min(1,1-2*sigma));
+ const R=Math.max(0,Math.min(1,1-Math.hypot(1-A,1-P)/Math.sqrt(2)));
+ return{name,index:i,valid:true,count,A,P,R};
+ });}
+function range(vals,minSpan=.16,pad=.12){
+ // Adapt the axes to the measured coordinates, while leaving room for circles and labels.
+ const min=Math.min(...vals),max=Math.max(...vals),center=(min+max)/2;
+ const span=Math.max(minSpan,(max-min)*(1+2*pad));
+ let a=center-span/2,b=center+span/2;
+ if(a<0){b-=a;a=0;}if(b>1){a-=b-1;b=1;}
+ return[Math.max(0,a),Math.min(1,b)];
+}
+// Intersection area as a percentage of the smaller bubble's area.
+// This is more meaningful than simply comparing center-to-center distance.
+function overlapFraction(a,b){
+ const r1=a.radius,r2=b.radius,d=Math.hypot(b.x-a.x,b.y-a.y);
+ if(d>=r1+r2)return 0;
+ if(d<=Math.abs(r1-r2))return 1;
+ const angle1=Math.acos(Math.max(-1,Math.min(1,(d*d+r1*r1-r2*r2)/(2*d*r1))));
+ const angle2=Math.acos(Math.max(-1,Math.min(1,(d*d+r2*r2-r1*r1)/(2*d*r2))));
+ const intersect=r1*r1*angle1+r2*r2*angle2-.5*Math.sqrt(Math.max(0,(-d+r1+r2)*(d+r1-r2)*(d-r1+r2)*(d+r1+r2)));
+ return Math.min(1,Math.max(0,intersect/(Math.PI*Math.min(r1,r2)**2)));
+}
+function overlapPairs(pts,threshold=.70){
+ const pairs=[];
+ for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+  const fraction=overlapFraction(pts[i],pts[j]);
+  if(fraction>threshold)pairs.push({i,j,fraction});
+ }
+ return pairs;
+}
+function keepInPanel(point,l,r,t,b){
+ point.x=Math.max(l+point.radius+5,Math.min(r-point.radius-5,point.x));
+ point.y=Math.max(t+point.radius+5,Math.min(b-point.radius-5,point.y));
+}
+function moveOnlyOne(pts,limits,threshold=.70){
+ // Each collision is resolved by changing the second bubble only.
+ // An anchor bubble stays at its exact data coordinate whenever possible.
+ const [l,r,t,b]=limits;
+ for(let pass=0;pass<10;pass++){
+  let changed=false;
+  for(let j=1;j<pts.length;j++){
+   const moving=pts[j];
+   const colliders=pts.slice(0,j).filter(q=>overlapFraction(q,moving)>threshold);
+   if(!colliders.length)continue;
+   const currentWorst=pts.filter(q=>q!==moving).reduce((m,q)=>Math.max(m,overlapFraction(q,moving)),0);
+   let best=null;
+   // Sample nearby alternatives around the exact coordinate; prefer small movement.
+   for(let k=0;k<72;k++){
+    const theta=2*Math.PI*k/72;
+    for(const factor of [.25,.4,.55,.7,.85,1,1.15,1.4,1.7,2,2.4,2.8,3.2]){
+     const radius=moving.radius*factor;
+     const candidate={...moving,x:moving.exactX+radius*Math.cos(theta),y:moving.exactY+radius*Math.sin(theta)};
+     keepInPanel(candidate,l,r,t,b);
+     const worst=pts.filter(q=>q!==moving).reduce((m,q)=>Math.max(m,overlapFraction(q,candidate)),0);
+     const move=Math.hypot(candidate.x-moving.exactX,candidate.y-moving.exactY);
+     const cost=Math.max(0,worst-.12)*5000+worst*120+move;
+     if(!best||cost<best.cost)best={x:candidate.x,y:candidate.y,cost,worst};
+    }
+   }
+   if(best&&best.worst<currentWorst-.015){moving.x=best.x;moving.y=best.y;changed=true;}
+  }
+  if(!changed)break;
+ }
+}
+// Approved default analysis pipeline: the four behaviors are always enabled.
+// Keep the order of operations: axis fit, 25% reduction, then conditional separation.
+function analysisState(){return{axis:true,reduce:true,separate:true,manual:true};}
+function pointXY(svgElement,event){
+ const ctm=svgElement.getScreenCTM();if(!ctm)return null;
+ const pt=svgElement.createSVGPoint();pt.x=event.clientX;pt.y=event.clientY;
+ return pt.matrixTransform(ctm.inverse());
+}
+function setPointPosition(graph,index,dx,dy){
+ const item=graph.querySelector('[data-drag-model="'+index+'"]');
+ const connector=graph.querySelector('[data-connector-model="'+index+'"]');
+ if(!item||!connector)return;
+ const baseX=Number(item.getAttribute('data-base-x')),baseY=Number(item.getAttribute('data-base-y'));
+ const exactX=Number(item.getAttribute('data-exact-x')),exactY=Number(item.getAttribute('data-exact-y'));
+ const radius=Number(item.getAttribute('data-radius'));
+ item.setAttribute('transform',`translate(${dx} ${dy})`);
+ const x=baseX+dx,y=baseY+dy,dist=Math.hypot(x-exactX,y-exactY);
+ const moved=dist>3;
+ const movedOutline=item.querySelector('[data-role="moved-outline"]');
+ if(movedOutline)movedOutline.setAttribute('visibility',moved?'visible':'hidden');
+ // A short displacement can be obscured by the circle. Show a connector only when it is visible.
+ const show=dist>5;
+ connector.setAttribute('visibility',show?'visible':'hidden');
+ if(!show)return;
+ const ux=(x-exactX)/dist,uy=(y-exactY)/dist;
+ const endDist=Math.min(dist,Math.max(0,dist-radius*.85));
+ const endX=exactX+ux*endDist,endY=exactY+uy*endDist;
+ for(const role of ['halo','shaft']){
+   const e=connector.querySelector('[data-role="'+role+'"]');
+   e.setAttribute('x1',exactX);e.setAttribute('y1',exactY);
+   e.setAttribute('x2',endX);e.setAttribute('y2',endY);
+ }
+}
+function updateAllCharts(index,dx,dy){
+ for(const graph of [$('vis').querySelector('svg'),$('stage').querySelector('svg')]){
+   if(graph)setPointPosition(graph,index,dx,dy);
+ }
+}
+function bindDrag(graph){
+ let drag=null,lastTap=null;
+ graph.addEventListener('pointerdown',e=>{
+   if(e.button!==0)return;
+   const item=e.target.closest('[data-drag-model]');if(!item)return;
+   e.preventDefault();e.stopPropagation();
+   const pt=pointXY(graph,e);if(!pt)return;
+   const index=Number(item.getAttribute('data-drag-model'));
+   const initial=manualOffsets.get(index)||{dx:0,dy:0};
+   drag={pointer:e.pointerId,index,startX:pt.x,startY:pt.y,dx:initial.dx,dy:initial.dy,moved:false};
+   draggingNow=true;
+   item.classList.add('dragging');
+   graph.setPointerCapture(e.pointerId);
+ });
+ graph.addEventListener('pointermove',e=>{
+   if(!drag||e.pointerId!==drag.pointer)return;
+   const pt=pointXY(graph,e);if(!pt)return;
+   const item=graph.querySelector('[data-drag-model="'+drag.index+'"]');
+   const x0=Number(item.getAttribute('data-base-x')),y0=Number(item.getAttribute('data-base-y')),radius=Number(item.getAttribute('data-radius'));
+   const minX=94+radius+5,maxX=863-radius-5,minY=38+radius+5,maxY=506-radius-5;
+   let dx=Math.max(minX-x0,Math.min(maxX-x0,drag.dx+pt.x-drag.startX));
+   let dy=Math.max(minY-y0,Math.min(maxY-y0,drag.dy+pt.y-drag.startY));
+   if(Math.hypot(dx-drag.dx,dy-drag.dy)>3)drag.moved=true;
+   manualOffsets.set(drag.index,{dx,dy});updateAllCharts(drag.index,dx,dy);
+ });
+ function finish(e){
+   if(!drag||e.pointerId!==drag.pointer)return;
+   if(drag.moved){suppressNextClick=true;lastTap=null;}
+   else if(lastTap&&lastTap.index===drag.index&&Date.now()-lastTap.time<550&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<14){
+     manualOffsets.delete(drag.index);updateAllCharts(drag.index,0,0);lastTap=null;suppressNextClick=true;
+   } else {lastTap={index:drag.index,time:Date.now(),x:e.clientX,y:e.clientY};}
+   graph.querySelector('[data-drag-model="'+drag.index+'"]')?.classList.remove('dragging');
+   if(graph.hasPointerCapture(e.pointerId))graph.releasePointerCapture(e.pointerId);
+   drag=null;draggingNow=false;
+ }
+ graph.addEventListener('pointerup',finish);
+ graph.addEventListener('pointercancel',finish);
+ graph.addEventListener('dblclick',e=>{
+   const item=e.target.closest('[data-drag-model]');if(!item)return;
+   e.preventDefault();e.stopPropagation();
+   const index=Number(item.getAttribute('data-drag-model'));
+   manualOffsets.delete(index);updateAllCharts(index,0,0);suppressNextClick=true;
+ });
+}
+function render(){
+ $('reset-manual').textContent=useAutomaticSeparation?'Reset bubble position':'Restore optimized positions';
+ const all=scoreRows();const valid=all.filter(v=>v.valid&&Number.isFinite(v.R));$('title').textContent=data.app+' Bubble Scatterplot';$('subtitle').textContent=data.rankingTitle||'Euclidean Pareto Distance (EPD) Ranking Function';
+ $('status').textContent=data.models.length+' models × '+data.platforms.length+' platforms · '+valid.length+' plotted profiles';
+ $('rows').replaceChildren();for(const r of all){const tr=document.createElement('tr');[r.name,r.valid?number(r.A,4):'N/A',r.valid?number(r.P,4):'N/A',r.valid?number(r.R,3):'N/A'].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('rows').appendChild(tr)}
+ $('metric-note').textContent='EPD framework (SCA 2027): A = arithmetic mean of normalized efficiencies; P = 1 − 2 × population standard deviation; R = 1 − √[(1−A)² + (1−P)²]/√2. Incomplete model rows are excluded from ranking.';
+ const W=920,H=600,l=94,r=57,t=38,b=94,px0=l,px1=W-r,py0=t,py1=H-b;
+ const analysis=analysisState();
+ const xr=analysis.axis&&valid.length?range(valid.map(v=>v.A)):[.5,.8],yr=analysis.axis&&valid.length?range(valid.map(v=>v.P),.18):[.65,1];
+ const X=v=>px0+(v-xr[0])/(xr[1]-xr[0])*(px1-px0),Y=v=>py1-(v-yr[0])/(yr[1]-yr[0])*(py1-py0);
+ const g=svg(document.createElement('div'),'svg',{xmlns:NS,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Bubble scatterplot. One bubble per programming model. Scores inside circles.'});
+ svg(g,'rect',{x:l,y:t,width:px1-l,height:py1-t,fill:'#ebebeb'});
+ // R-inspired gray panel, white major/minor grids
+ for(let k=0;k<=12;k++){const x=l+k*(px1-l)/12;svg(g,'line',{x1:x,y1:t,x2:x,y2:py1,stroke:'#fff','stroke-width':k%2===0?2:1,'stroke-opacity':k%2===0?1:.8});}
+ for(let k=0;k<=12;k++){const y=t+k*(py1-t)/12;svg(g,'line',{x1:l,y1:y,x2:px1,y2:y,stroke:'#fff','stroke-width':k%2===0?2:1,'stroke-opacity':k%2===0?1:.8});}
+ for(let k=0;k<=5;k++){const x=l+k*(px1-l)/5,y=py1-k*(py1-t)/5;svg(g,'text',{x,y:py1+27,'font-size':17,fill:'#444','text-anchor':'middle'},number(xr[0]+k*(xr[1]-xr[0])/5,2));svg(g,'text',{x:l-10,y:y+6,'font-size':17,fill:'#444','text-anchor':'end'},number(yr[0]+k*(yr[1]-yr[0])/5,2));}
+ svg(g,'text',{x:(l+px1)/2,y:H-23,'text-anchor':'middle','font-size':25,'font-weight':700},'Aggregated Performance (A)');
+ svg(g,'text',{x:28,y:(t+py1)/2,transform:`rotate(-90 28 ${(t+py1)/2})`,'text-anchor':'middle','font-size':25,'font-weight':700},'Portability (P)');
+ const points=valid.map(v=>({...v,exactX:X(v.A),exactY:Y(v.P),x:X(v.A),y:Y(v.P),radius:Math.max(30,Math.min(78,52*Math.sqrt(Math.max(.05,v.R)/.6))),color:palette[v.index%palette.length],shrunk:false}));
+ // Each Analysis option is independent; reductions happen before separation.
+ if(analysis.reduce)for(const p of points){p.radius*=.75;p.shrunk=true;}
+ const conflictsBefore=overlapPairs(points,.70);
+ if(useAutomaticSeparation&&analysis.separate&&conflictsBefore.length)moveOnlyOne(points,[l,px1,t,py1],.70);
+ const conflictsAfter=overlapPairs(points,.70);
+ const moved=points.filter(p=>Math.hypot(p.x-p.exactX,p.y-p.exactY)>3).length;
+ $('layout-status').textContent=(analysis.axis?'Adjusted axes':'Fixed reference axes')+' · '+(analysis.reduce?'25% smaller bubbles, values, and model labels':'Original sizes')+' · '+(useAutomaticSeparation?('Optimized: '+conflictsBefore.length+' severe pair(s), '+moved+' automatically moved') : ('Original positions: '+conflictsBefore.length+' pair(s) exceed 70% overlap; automatic displacement temporarily disabled'));
+ // Connectors have an outlined dashed shaft and a clearly pointed arrowhead.
+ const defs=svg(g,'defs');
+ const arrow=svg(defs,'marker',{id:'movement-arrow-v5',markerWidth:15,markerHeight:15,refX:11,refY:6,orient:'auto',markerUnits:'userSpaceOnUse',viewBox:'0 0 12 12'});
+ svg(arrow,'path',{d:'M 1 1 L 11 6 L 1 11 Z',fill:'#203854',stroke:'#fff','stroke-width':'.7'});
+ // Connectors render below the bubbles. Only the selected bubble moves.
+ points.forEach(p=>{
+   const c=svg(g,'g',{'data-connector-model':p.index});
+   svg(c,'line',{'data-role':'halo',stroke:'#fff','stroke-width':7,'stroke-linecap':'round'});
+   svg(c,'line',{'data-role':'shaft',stroke:'#203854','stroke-width':3.5,'stroke-dasharray':'9 5','stroke-linecap':'round','marker-end':'url(#movement-arrow-v5)'});
+   svg(c,'circle',{cx:p.exactX,cy:p.exactY,r:4.5,fill:'#fff',stroke:'#203854','stroke-width':2});
+ });
+ // Create a single SVG group per bubble: circle, score, and label are inseparable.
+ const used=[];
+ points.forEach((p,i)=>{
+   const f=p.shrunk?16.5:22,tw=p.name.length*f*.59,off=14;
+   const choices=[
+     {x:p.x,y:p.y-p.radius-off,anchor:'middle'},
+     {x:p.x,y:p.y+p.radius+f+off,anchor:'middle'},
+     {x:p.x+p.radius+off,y:p.y+f/3,anchor:'start'},
+     {x:p.x-p.radius-off,y:p.y+f/3,anchor:'end'},
+     {x:p.x+p.radius*.85+off,y:p.y-p.radius*.85,anchor:'start'},
+     {x:p.x-p.radius*.85-off,y:p.y-p.radius*.85,anchor:'end'},
+     {x:p.x+p.radius*.85+off,y:p.y+p.radius*.85+f,anchor:'start'},
+     {x:p.x-p.radius*.85-off,y:p.y+p.radius*.85+f,anchor:'end'},
+     {x:p.x+p.radius*.85+off,y:p.y+p.radius*.85+f,anchor:'start'},
+     {x:p.x-p.radius*.85-off,y:p.y-p.radius*.85,anchor:'end'}
+   ];
+   let best=null;
+   for(const c of choices){
+     const left=c.anchor==='middle'?c.x-tw/2:c.anchor==='end'?c.x-tw:c.x;
+     const right=left+tw,top=c.y-f,bottom=c.y+3;
+     let cost=0;
+     if(left<l+2||right>px1-2||top<t+2||bottom>py1-2)cost+=9000;
+     for(const bubble of points){
+       const bx=Math.max(left,Math.min(bubble.x,right)),by=Math.max(top,Math.min(bubble.y,bottom));
+       if(Math.hypot(bx-bubble.x,by-bubble.y)<bubble.radius+3)cost+=2500;
+     }
+     for(const u of used){if(left<u.right+6&&right>u.left-6&&top<u.bottom+6&&bottom>u.top-6)cost+=4000;}
+     cost+=Math.hypot(c.x-p.x,c.y-p.y)*.02;
+     if(!best||cost<best.cost)best={...c,left,right,top,bottom,cost};
+   }
+   used.push(best);
+   const group=svg(g,'g',{'data-drag-model':p.index,'data-base-x':p.x,'data-base-y':p.y,'data-exact-x':p.exactX,'data-exact-y':p.exactY,'data-radius':p.radius});
+   const circle=svg(group,'circle',{cx:p.x,cy:p.y,r:p.radius,fill:p.color,'fill-opacity':.72,stroke:p.color,'stroke-opacity':.8,'stroke-width':1.3});
+   svg(group,'circle',{'data-role':'moved-outline',cx:p.x,cy:p.y,r:p.radius+3,fill:'none',stroke:'#ffffff','stroke-width':4.5,visibility:'hidden','pointer-events':'none'});
+   svg(circle,'title',{},`${p.name}: actual A=${number(p.A,4)}, P=${number(p.P,4)}, R=${number(p.R,3)}; drag to reposition (visual only)`);
+   svg(group,'text',{x:p.x,y:p.y+(p.shrunk?6:8),'text-anchor':'middle','font-size':p.shrunk?19.5:26,'font-weight':700,fill:'#101010','pointer-events':'none'},number(p.R,3));
+   svg(group,'text',{x:best.x,y:best.y,'font-size':f,'text-anchor':best.anchor,fill:'#141414','pointer-events':'none'},p.name);
+ });
+ for(const p of points){const manual=manualOffsets.get(p.index)||{dx:0,dy:0};setPointPosition(g,p.index,manual.dx,manual.dy);}
+ bindDrag(g);
+ $('vis').replaceChildren();$('vis').appendChild(g);
+}
+
+ $('reset-manual').addEventListener('click',()=>{
+  manualOffsets.clear();
+  useAutomaticSeparation=!useAutomaticSeparation;
+  render();
+ });
+ const bubbleViewer=$('viewer');
+ $('vis').addEventListener('click',e=>{
+  if(suppressNextClick){suppressNextClick=false;return;}
+  if(e.target.closest('[data-drag-model]'))return;
+  const graph=$('vis').querySelector('svg');if(!graph)return;
+  bubbleViewer.hidden=false;$('stage').replaceChildren();
+  const clone=graph.cloneNode(true);$('stage').appendChild(clone);
+  bindDrag(clone);viewMode='fit';fitView();$('close').focus();
+ });
+ function fitView(){const g=$('stage').querySelector('svg');if(!g)return;const fit=viewMode==='fit';g.style.width=fit?Math.max(260,Math.min($('stage').clientWidth-12,($('stage').clientHeight-12)*920/600))+'px':'920px';g.style.height='auto';$('fit').setAttribute('aria-pressed',String(fit));$('original').setAttribute('aria-pressed',String(!fit));}
+ function close(){bubbleViewer.hidden=true;$('stage').replaceChildren();}
+ $('fit').addEventListener('click',()=>{viewMode='fit';fitView()});
+ $('original').addEventListener('click',()=>{viewMode='original';fitView()});
+ $('close').addEventListener('click',close);
+ $('stage').addEventListener('click',e=>{if(suppressNextClick){suppressNextClick=false;return;}if(e.target.closest('[data-drag-model]'))return;close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bubbleViewer.hidden)close();});
+ window.addEventListener('resize',()=>{if(!bubbleViewer.hidden)fitView()});
+// Bubble plot vector export (standalone prototype v10).
+// The SVG DOM is the single source of geometry: manual dragging, connector arrows,
+// axes, labels, and the currently selected optimized/original state are exported.
+const exportStatus=document.getElementById('export-status');
+const enc=new TextEncoder();
+const escPS=s=>'('+String(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x20-\x7e]/g,'?')+')';
+const fv=n=>(Number.isFinite(+n)?Number(n):0).toFixed(3);
+function rgbHex(c){
+ if(!c||c==='none'||c==='transparent')return null;
+ const ctx=document.createElement('canvas').getContext('2d');ctx.fillStyle='#000';ctx.fillStyle=c;
+ const value=ctx.fillStyle;
+ if(value.startsWith('#')){
+  let h=value.slice(1);if(h.length===3)h=h.split('').map(x=>x+x).join('');
+  return [0,2,4].map(k=>parseInt(h.slice(k,k+2),16)/255);
+ }
+ const nums=value.match(/\d+(?:\.\d+)?/g)||['0','0','0'];
+ return nums.slice(0,3).map(s=>Math.min(1,Math.max(0,Number(s)/255)));
+}
+function pdfColor(a,isStroke){return a.map(fv).join(' ')+(isStroke?' RG':' rg');}
+function epsColor(a){return a.map(fv).join(' ')+' setrgbcolor';}
+function blend(c,alpha,base=[235/255,235/255,235/255]){return c.map((n,i)=>n*alpha+base[i]*(1-alpha));}
+function parseSVGGraphic(){
+ const graph=$('vis').querySelector('svg');if(!graph)throw Error('No bubble scatterplot to export.');
+ const W=920,H=676,dy=68,records=[];
+ const simple=(kind,obj)=>records.push({kind,...obj});
+ simple('label',{s:data.app+' Bubble Scatterplot',x:W/2,y:29,font:23,bold:true,anchor:'middle',matrix:[1,0,0,1,0,0],fill:'#182334'});
+ simple('label',{s:data.rankingTitle||'Euclidean Pareto Distance (EPD) Ranking Function',x:W/2,y:53,font:15.5,bold:true,anchor:'middle',matrix:[1,0,0,1,0,0],fill:'#334155'});
+ const rootM=graph.getCTM();
+ if(!rootM)throw Error('Chart geometry is not available.');
+ // Convert SVG element.getCTM into the root SVG coordinate space, then shift the plot down.
+ // SVG getCTM returns an element-to-viewport matrix, cancel the root's viewport matrix.
+ const inv=rootM.inverse();
+ for(const node of graph.querySelectorAll('rect,line,circle,text')){
+  if(node.closest('defs')||node.getAttribute('visibility')==='hidden'||node.closest('[visibility="hidden"]'))continue;
+  const tag=node.localName;
+  const real=node.getCTM();if(!real)continue;
+  const m=inv.multiply(real);const mat=[m.a,m.b,m.c,m.d,m.e,m.f+dy];
+  const fill=node.getAttribute('fill')||(tag==='text'?'#111111':null);
+  const stroke=node.getAttribute('stroke')||null;
+  const fillOpacity=Number(node.getAttribute('fill-opacity')??1),strokeOpacity=Number(node.getAttribute('stroke-opacity')??1);
+  const base={matrix:mat,fill,stroke,fillOpacity,strokeOpacity,sw:Number(node.getAttribute('stroke-width')||1)};
+  if(tag==='rect')simple('rect',{...base,x:Number(node.getAttribute('x')||0),y:Number(node.getAttribute('y')||0),w:Number(node.getAttribute('width')||0),h:Number(node.getAttribute('height')||0)});
+  else if(tag==='circle')simple('circle',{...base,cx:Number(node.getAttribute('cx')||0),cy:Number(node.getAttribute('cy')||0),r:Number(node.getAttribute('r')||0)});
+  else if(tag==='line'){
+   const x1=Number(node.getAttribute('x1')||0),y1=Number(node.getAttribute('y1')||0),x2=Number(node.getAttribute('x2')||0),y2=Number(node.getAttribute('y2')||0);
+   const d=node.getAttribute('stroke-dasharray');
+   simple('line',{...base,x1,y1,x2,y2,dash:d});
+   // Marker elements in SVG defs do not appear in the element list. Reproduce arrowheads explicitly.
+   if(node.hasAttribute('marker-end')&&Math.hypot(x2-x1,y2-y1)>1){
+     const angle=Math.atan2(y2-y1,x2-x1),len=11,half=5.5;
+     simple('poly',{...base,fill:'#203854',fillOpacity:1,stroke:'#ffffff',strokeOpacity:1,sw:.9,points:[[x2,y2],[x2-len*Math.cos(angle)+half*Math.sin(angle),y2-len*Math.sin(angle)-half*Math.cos(angle)],[x2-len*Math.cos(angle)-half*Math.sin(angle),y2-len*Math.sin(angle)+half*Math.cos(angle)]]});
+   }
+  }else if(tag==='text')simple('text',{...base,s:node.textContent||'',x:Number(node.getAttribute('x')||0),y:Number(node.getAttribute('y')||0),font:Number(node.getAttribute('font-size')||17),bold:Number(node.getAttribute('font-weight')||400)>=600,anchor:node.getAttribute('text-anchor')||'start'});
+ }
+ return{W,H,records};
+}
+function textOrigin(rec){
+ const canvas=document.createElement('canvas');const ctx=canvas.getContext('2d');ctx.font=(rec.bold?'bold ':'')+rec.font+'px Arial';
+ const width=ctx.measureText(rec.s).width;
+ return [rec.x-(rec.anchor==='middle'?width/2:rec.anchor==='end'?width:0),rec.y];
+}
+function makePDF(geometry){
+ const {W,H,records}=geometry;
+ const pageScale=.75;
+ const cmds=[`q ${fv(pageScale)} 0 0 ${fv(-pageScale)} 0 ${fv(H*pageScale)} cm`];
+ const states={};let id=0;
+ function state(a){if(a>=.999)return '';const k=fv(a);if(!states[k])states[k]='G'+(++id);return `/${states[k]} gs `;}
+ const kappa=.5522847498307936;
+ function drawingPath(r){
+  if(r.kind==='rect')return `${fv(r.x)} ${fv(r.y)} ${fv(r.w)} ${fv(r.h)} re`;
+  if(r.kind==='line')return `${fv(r.x1)} ${fv(r.y1)} m ${fv(r.x2)} ${fv(r.y2)} l`;
+  if(r.kind==='circle'){
+   const x=r.cx,y=r.cy,z=r.r,p=kappa*z;
+   return `${fv(x+z)} ${fv(y)} m ${fv(x+z)} ${fv(y+p)} ${fv(x+p)} ${fv(y+z)} ${fv(x)} ${fv(y+z)} c ${fv(x-p)} ${fv(y+z)} ${fv(x-z)} ${fv(y+p)} ${fv(x-z)} ${fv(y)} c ${fv(x-z)} ${fv(y-p)} ${fv(x-p)} ${fv(y-z)} ${fv(x)} ${fv(y-z)} c ${fv(x+p)} ${fv(y-z)} ${fv(x+z)} ${fv(y-p)} ${fv(x+z)} ${fv(y)} c`;
+  }
+  if(r.kind==='poly')return r.points.map((p,i)=>`${fv(p[0])} ${fv(p[1])} ${i?'l':'m'}`).join(' ')+' h';
+  return '';
+ }
+ for(const r of records){
+  const M=r.matrix;
+  cmds.push(`q ${M.map(fv).join(' ')} cm`);
+  if(r.kind==='label'||r.kind==='text'){
+   const [x,y]=textOrigin(r),c=rgbHex(r.fill)||[0,0,0];
+   // Compensate outer y-flip: text glyphs stay upright and follow SVG transformations.
+   cmds.push(pdfColor(c,false),`BT /${r.bold?'F2':'F1'} ${fv(r.font)} Tf 1 0 0 -1 ${fv(x)} ${fv(y)} Tm ${escPS(r.s)} Tj ET`);
+  }else{
+   const path=drawingPath(r);
+   const fc=rgbHex(r.fill),sc=rgbHex(r.stroke);
+   if(r.dash){let ds=r.dash.split(/[\s,]+/).map(Number).filter(Number.isFinite);cmds.push(`[${ds.map(fv).join(' ')}] 0 d`);}
+   if(fc)cmds.push(state(r.fillOpacity),pdfColor(fc,false),path,'f');
+   if(sc){cmds.push(state(r.strokeOpacity),pdfColor(sc,true),`${fv(r.sw)} w`,path,'S');}
+  }
+  cmds.push('Q');
+ }
+ cmds.push('Q');
+ const stream=cmds.join('\n')+'\n';
+ const gsEntries=Object.entries(states).map(([a,k],i)=>`/${k} ${7+i} 0 R`).join(' ');
+ const objects=[null,
+ '<< /Type /Catalog /Pages 2 0 R >>',
+ '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+ `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${fv(W*pageScale)} ${fv(H*pageScale)}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> /ExtGState << ${gsEntries} >> >> /Contents 6 0 R >>`,
+ '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+ '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+ `<< /Length ${enc.encode(stream).length} >>\nstream\n${stream}endstream`
+ ];
+ for(const [alpha] of Object.entries(states))objects.push(`<< /Type /ExtGState /ca ${alpha} /CA ${alpha} >>`);
+ let result='%PDF-1.4\n%vector\n';const offsets=[0];
+ for(let i=1;i<objects.length;i++){offsets[i]=enc.encode(result).length;result+=`${i} 0 obj\n${objects[i]}\nendobj\n`;}
+ const xref=enc.encode(result).length;
+ result+=`xref\n0 ${objects.length}\n0000000000 65535 f \n`;
+ for(let i=1;i<objects.length;i++)result+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+ result+=`trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+ return new Blob([enc.encode(result)],{type:'application/pdf'});
+}
+function makeEPS(geometry){
+ const {W,H,records}=geometry,scale=.75,K=.5522847498307936;
+ const cmds=['%!PS-Adobe-3.0 EPSF-3.0','%%Creator: Performance Portability Analytics Bubble Export',`%%BoundingBox: 0 0 ${Math.ceil(W*scale)} ${Math.ceil(H*scale)}`,'%%LanguageLevel: 2','%%EndComments','gsave',`${fv(scale)} ${fv(scale)} scale`,`0 ${fv(H)} translate`,'1 -1 scale'];
+ function path(r){
+  if(r.kind==='rect')return `newpath ${fv(r.x)} ${fv(r.y)} moveto ${fv(r.w)} 0 rlineto 0 ${fv(r.h)} rlineto ${fv(-r.w)} 0 rlineto closepath`;
+  if(r.kind==='line')return `newpath ${fv(r.x1)} ${fv(r.y1)} moveto ${fv(r.x2)} ${fv(r.y2)} lineto`;
+  if(r.kind==='poly')return 'newpath '+r.points.map((p,i)=>`${fv(p[0])} ${fv(p[1])} ${i?'lineto':'moveto'}`).join(' ')+' closepath';
+  if(r.kind==='circle'){const x=r.cx,y=r.cy,z=r.r,p=z*K;
+   return `newpath ${fv(x+z)} ${fv(y)} moveto ${fv(x+z)} ${fv(y+p)} ${fv(x+p)} ${fv(y+z)} ${fv(x)} ${fv(y+z)} curveto ${fv(x-p)} ${fv(y+z)} ${fv(x-z)} ${fv(y+p)} ${fv(x-z)} ${fv(y)} curveto ${fv(x-z)} ${fv(y-p)} ${fv(x-p)} ${fv(y-z)} ${fv(x)} ${fv(y-z)} curveto ${fv(x+p)} ${fv(y-z)} ${fv(x+z)} ${fv(y-p)} ${fv(x+z)} ${fv(y)} curveto closepath`;
+  }
+  return '';
+ }
+ for(const r of records){
+  cmds.push('gsave',`[${r.matrix.map(fv).join(' ')}] concat`);
+  if(r.kind==='label'||r.kind==='text'){
+   const [x,y]=textOrigin(r);const fc=rgbHex(r.fill)||[0,0,0];
+   cmds.push(epsColor(fc),`/${r.bold?'Helvetica-Bold':'Helvetica'} findfont ${fv(r.font)} scalefont setfont`);
+   cmds.push(`${fv(x)} ${fv(y)} translate`,'1 -1 scale',`0 0 moveto ${escPS(r.s)} show`);
+  }else{
+   const p=path(r),fc=rgbHex(r.fill),sc=rgbHex(r.stroke);
+   if(fc)cmds.push(epsColor(blend(fc,r.fillOpacity)),p,'fill');
+   if(sc){const c=blend(sc,r.strokeOpacity);cmds.push(epsColor(c),`${fv(r.sw)} setlinewidth`);
+    if(r.dash)cmds.push(`[${r.dash.split(/[\s,]+/).map(Number).map(fv).join(' ')}] 0 setdash`);
+    cmds.push(p,'stroke');}
+  }
+  cmds.push('grestore');
+ }
+ cmds.push('grestore','showpage','%%EOF','');
+ return new Blob([cmds.join('\n')],{type:'application/postscript'});
+}
+function downloadVector(type){
+ try{
+  const geom=parseSVGGraphic();const blob=type==='pdf'?makePDF(geom):makeEPS(geom);
+  const name=(data.app+'_Bubble_Scatterplot').replace(/[^A-Za-z0-9_-]+/g,'_');
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download=name+'.'+type;document.body.appendChild(link);link.click();link.remove();
+  exportStatus.textContent='Downloaded vector '+type.toUpperCase()+' · Current bubble positions included.';
+  setTimeout(()=>URL.revokeObjectURL(url),15000);
+ }catch(e){exportStatus.textContent='Export error: '+e.message;console.error(e);}
+}
+
+
+
+// Editable, self-contained ggplot2 export for the currently displayed bubble chart.
+// Preserve both mathematically calculated A/P and user-adjusted display positions.
+function downloadR(){
+ try{
+  const graph=$('vis').querySelector('svg');
+  if(!graph)throw Error('No bubble plot to export.');
+  const rows=scoreRows().filter(v=>v.valid&&Number.isFinite(v.R));
+  if(!rows.length)throw Error('There are no complete models to export.');
+  const W=920,H=600,left=94,right=863,top=38,bottom=506;
+  const xr=range(rows.map(v=>v.A)),yr=range(rows.map(v=>v.P),.18);
+  const fromX=x=>xr[0]+(x-left)/(right-left)*(xr[1]-xr[0]);
+  const fromY=y=>yr[1]-(y-top)/(bottom-top)*(yr[1]-yr[0]);
+  const positions=[];
+  for(const v of rows){
+   const group=graph.querySelector('[data-drag-model="'+v.index+'"]');
+   if(!group)throw Error('Missing plotted bubble for '+v.name);
+   const x=Number(group.getAttribute('data-base-x'));
+   const y=Number(group.getAttribute('data-base-y'));
+   const radius=Number(group.getAttribute('data-radius'));
+   const offset=manualOffsets.get(v.index)||{dx:0,dy:0};
+   const label=Array.from(group.children).find(e=>e.localName==='text'&&e.textContent===v.name);
+   if(!label)throw Error('Missing model label: '+v.name);
+   const px=x+offset.dx,py=y+offset.dy;
+   positions.push({
+    index:v.index,name:v.name,
+    px,py,displayA:fromX(px),displayP:fromY(py),
+    labelA:fromX(Number(label.getAttribute('x'))+offset.dx),
+    labelP:fromY(Number(label.getAttribute('y'))+offset.dy),
+    labelAnchor:label.getAttribute('text-anchor')||'middle',
+    radius,scoreFont:Number(group.querySelectorAll('text')[0].getAttribute('font-size')||19.5),
+    labelFont:Number(label.getAttribute('font-size')||16.5),
+    shifted:Math.hypot(px-Number(group.getAttribute('data-exact-x')),py-Number(group.getAttribute('data-exact-y')))>3,
+    manual:Math.hypot(offset.dx,offset.dy)>3,
+    color:palette[v.index%palette.length]
+   });
+  }
+  const q=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n').replace(/\r/g,'\\r')+'"';
+  const c=vals=>'c('+vals.map(q).join(', ')+')';
+  const numeric=vals=>'c('+vals.map(v=>v===null||v===undefined||!Number.isFinite(Number(v))?'NA_real_':Number(v).toString()).join(', ')+')';
+  const logical=vals=>'c('+vals.map(x=>x?'TRUE':'FALSE').join(', ')+')';
+  const models=c(data.models),platforms=c(data.platforms);
+  const allValues=[];
+  for(const row of data.values)for(const v of row)allValues.push(v);
+  const raw=[];
+  raw.push('# Performance Portability Analytics — editable bubble scatterplot');
+  raw.push('# Based on the supplied BabelStream ggplot2 scatterplot and its EPS reference.');
+  raw.push('# A, P and normalized Euclidean Pareto Distance (EPD) are calculated below.');
+  raw.push('# The exported plotting offsets preserve the current on-screen layout.');
+  raw.push('# Moving a bubble affects only presentation, never its A/P values or ranking.');
+  raw.push('');
+  raw.push('library(ggplot2)');
+  raw.push('');
+  raw.push('application_name <- '+q(data.app));
+  raw.push('efficiency_type <- '+q(data.efficiency));
+  raw.push('ranking_title <- '+q(data.rankingTitle||'Euclidean Pareto Distance (EPD) Ranking Function'));
+  raw.push('models <- '+models);
+  raw.push('platforms <- '+platforms);
+  raw.push('efficiencies <- matrix('+numeric(allValues)+', nrow = length(models), ncol = length(platforms), byrow = TRUE)');
+  raw.push('rownames(efficiencies) <- models');
+  raw.push('colnames(efficiencies) <- platforms');
+  raw.push('');
+  raw.push('# Only models with complete rows are ranked; use population SD (not sd()).');
+  raw.push('complete <- rowSums(is.na(efficiencies)) == 0');
+  raw.push('if (!any(complete)) stop("No complete model profiles available")');
+  raw.push('eta <- efficiencies[complete, , drop = FALSE] / 100');
+  raw.push('A <- rowMeans(eta)');
+  raw.push('sigma_pop <- sqrt(rowMeans((eta - A)^2))');
+  raw.push('P <- pmax(0, pmin(1, 1 - 2 * sigma_pop))');
+  raw.push('EPD <- pmax(0, pmin(1, 1 - sqrt((1 - A)^2 + (1 - P)^2) / sqrt(2)))');
+  raw.push('');
+  raw.push('# These layout offsets are exported from the displayed SVG figure.');
+  raw.push('# Edit them (or use ggplot2 styling) to reposition labels and bubbles.');
+  raw.push('plot_data <- data.frame(');
+  raw.push('  Model = '+c(positions.map(p=>p.name))+',');
+  raw.push('  displayA = '+numeric(positions.map(p=>p.displayA))+',');
+  raw.push('  displayP = '+numeric(positions.map(p=>p.displayP))+',');
+  raw.push('  labelA = '+numeric(positions.map(p=>p.labelA))+',');
+  raw.push('  labelP = '+numeric(positions.map(p=>p.labelP))+',');
+  raw.push('  hjust = '+numeric(positions.map(p=>p.labelAnchor==='start'?0:p.labelAnchor==='end'?1:.5))+',');
+  raw.push('  radius_pixels = '+numeric(positions.map(p=>p.radius))+',');
+  raw.push('  score_font_pixels = '+numeric(positions.map(p=>p.scoreFont))+',');
+  raw.push('  label_font_pixels = '+numeric(positions.map(p=>p.labelFont))+',');
+  raw.push('  color = '+c(positions.map(p=>p.color))+',');
+  raw.push('  manually_moved = '+logical(positions.map(p=>p.manual))+',');
+  raw.push('  stringsAsFactors = FALSE');
+  raw.push(')');
+  raw.push('# Match against the original row names, not names(P) or names(EPD).');
+  raw.push('# pmin()/pmax() can strip names, causing every computed metric to become NA.');
+  raw.push('model_index <- match(plot_data$Model, rownames(eta))');
+  raw.push('if (anyNA(model_index)) stop("Exported models do not match the efficiency table")');
+  raw.push('plot_data$A <- as.numeric(A[model_index])');
+  raw.push('plot_data$P <- as.numeric(P[model_index])');
+  raw.push('plot_data$EPD <- as.numeric(EPD[model_index])');
+  raw.push('if (any(!is.finite(plot_data$A) | !is.finite(plot_data$P) | !is.finite(plot_data$EPD))) {');
+  raw.push('  stop("Non-finite performance, portability or EPD values. Check the input table.")');
+  raw.push('}');
+  raw.push('plot_data$score_label <- sprintf("%.3f", plot_data$EPD)');
+  raw.push('plot_data$displaced <- abs(plot_data$displayA - plot_data$A) > 1e-5 | abs(plot_data$displayP - plot_data$P) > 1e-5');
+  raw.push('');
+  raw.push('# Same axes used by the interactive plot at the moment of export.');
+  raw.push('x_limits <- '+numeric(xr));
+  raw.push('y_limits <- '+numeric(yr));
+  raw.push('');
+  raw.push('# Convert SVG sizes to approximate ggplot2 physical sizes (millimeters).');
+  raw.push('# These are editable presentation settings, not statistical parameters.');
+  raw.push('bubble_diameter_mm <- 2 * plot_data$radius_pixels * 0.27');
+  raw.push('plot_data$bubble_diameter_mm <- bubble_diameter_mm');
+  raw.push('score_text_mm <- plot_data$score_font_pixels * 0.265');
+  raw.push('# Make model names 30% larger than in the previous R export.');
+  raw.push('model_text_mm <- plot_data$label_font_pixels * 0.265 * 1.30');
+  raw.push('# Bring model labels 28% closer to their displayed bubbles.');
+  raw.push('# Keep these as editable offsets so users can refine individual labels.');
+  raw.push('label_proximity <- 0.72');
+  raw.push('plot_data$labelA <- plot_data$displayA + label_proximity * (plot_data$labelA - plot_data$displayA)');
+  raw.push('plot_data$labelP <- plot_data$displayP + label_proximity * (plot_data$labelP - plot_data$displayP)');
+  raw.push('displaced_data <- subset(plot_data, displaced %in% TRUE)');
+  raw.push('manual_data <- subset(plot_data, manually_moved %in% TRUE)');
+  raw.push('stopifnot(all(is.finite(plot_data$displayA)), all(is.finite(plot_data$displayP)),');
+  raw.push('          all(is.finite(plot_data$bubble_diameter_mm)), all(plot_data$bubble_diameter_mm > 0))');
+  raw.push('');
+  raw.push('# Map bubble size to the validated EPD ranking, as in the supplied R reference.');
+  raw.push('# scale_size_area avoids the problematic identity-size layer from v10.');
+  raw.push('p <- ggplot() +');
+  raw.push('  geom_point(data = plot_data, aes(x = displayA, y = displayP, size = EPD, fill = Model),');
+  raw.push('             shape = 21, colour = "white", alpha = 0.72, stroke = 0.3) +');
+  raw.push('  scale_fill_manual(values = setNames(plot_data$color, plot_data$Model), guide = "none") +');
+  raw.push('  scale_size_area(max_size = 28, guide = "none") +');
+  raw.push('  theme_gray(base_size = 14) +');
+  raw.push('  labs(title = paste(application_name, "Bubble Scatterplot"), subtitle = ranking_title,');
+  raw.push('       x = "Aggregated Performance (A)", y = "Portability (P)") +');
+  raw.push('  theme(plot.title = element_text(hjust = 0.5, face = "bold"),');
+  raw.push('        plot.subtitle = element_text(hjust = 0.5, face = "bold"),');
+  raw.push('        axis.title = element_text(face = "bold", size = 18),');
+  raw.push('        legend.position = "none") +');
+  raw.push('  coord_cartesian(xlim = x_limits, ylim = y_limits, expand = FALSE)');
+  raw.push('');
+  raw.push('# Dashed directional connections: mathematically correct A/P to displaced display point.');
+  raw.push('if (nrow(displaced_data) > 0) {');
+  raw.push('  p <- p + geom_segment(data = displaced_data,');
+  raw.push('     aes(x = A, y = P, xend = displayA, yend = displayP),');
+  raw.push('     inherit.aes = FALSE, colour = "white", size = 1.8) +');
+  raw.push('    geom_segment(data = displaced_data,');
+  raw.push('     aes(x = A, y = P, xend = displayA, yend = displayP),');
+  raw.push('     inherit.aes = FALSE, colour = "#203854", size = 0.8, linetype = "dashed",');
+  raw.push('     arrow = grid::arrow(length = grid::unit(0.16, "cm"), type = "closed"))');
+  raw.push('}');
+  raw.push('');
+  raw.push('# White perimeter identifies EVERY displaced bubble, including automatic separation.');
+  raw.push('# An unfilled shape=21 outline is drawn AFTER the colored bubbles.');
+  raw.push('if (nrow(displaced_data) > 0) {');
+  raw.push('  p <- p + geom_point(data = displaced_data, aes(x = displayA, y = displayP, size = EPD),');
+  raw.push('     shape = 21, fill = NA, colour = "white", stroke = 2.6,');
+  raw.push('     alpha = 1, inherit.aes = FALSE, show.legend = FALSE)');
+  raw.push('}');
+  raw.push('');
+  raw.push('# Explicit text layers: one layer for the EPD score and another for model names.');
+  raw.push('# These use plot_data directly and are drawn after the bubbles and outlines.');
+  raw.push('# Fixed text sizes avoid interaction with the bubble size scale.');
+  raw.push('stopifnot(all(nzchar(plot_data$score_label)), all(nzchar(plot_data$Model)))');
+  raw.push('p <- p +');
+  raw.push('  geom_text(data = plot_data,');
+  raw.push('    aes(x = displayA, y = displayP, label = score_label),');
+  raw.push('    inherit.aes = FALSE, colour = "black", fontface = "bold",');
+  raw.push('    size = mean(score_text_mm), show.legend = FALSE) +');
+  raw.push('  geom_text(data = plot_data,');
+  raw.push('    aes(x = labelA, y = labelP, label = Model, hjust = hjust),');
+  raw.push('    inherit.aes = FALSE, colour = "black", fontface = "plain",');
+  raw.push('    size = mean(model_text_mm), show.legend = FALSE)');
+  raw.push('');
+  raw.push('print(p)');
+  raw.push('print(plot_data[, c("Model", "A", "P", "EPD")])');
+  raw.push('');
+  raw.push('# Default PDF destination: Downloads, outside OneDrive Documents when possible.');
+  raw.push('user_home <- if (.Platform$OS.type == "windows") Sys.getenv("USERPROFILE") else Sys.getenv("HOME")');
+  raw.push('if (!nzchar(user_home)) user_home <- path.expand("~")');
+  raw.push('output_dir <- file.path(user_home, "Downloads")');
+  raw.push('if (!dir.exists(output_dir)) output_dir <- tempdir()');
+  raw.push('test_file <- tempfile(pattern = "ppa_test_", tmpdir = output_dir)');
+  raw.push('if (!isTRUE(tryCatch(file.create(test_file), error = function(e) FALSE, warning = function(w) FALSE))) {');
+  raw.push('  output_dir <- tempdir()');
+  raw.push('} else {');
+  raw.push('  unlink(test_file)');
+  raw.push('}');
+  raw.push('filename <- paste0(gsub("[^A-Za-z0-9]+", "_", application_name),');
+  raw.push('                   "_Bubble_Scatterplot_R_", format(Sys.time(), "%Y%m%d_%H%M%S"), ".pdf")');
+  raw.push('pdf_file <- file.path(output_dir, filename)');
+  raw.push('grDevices::pdf(pdf_file, width = 12, height = 8, useDingbats = FALSE)');
+  raw.push('print(p)');
+  raw.push('message("PDF saved to: ", pdf_file)');
+  raw.push('');
+  raw.push('dev.off()');
+  const script=raw.join('\n')+'\n';
+  const name=(data.app+' Bubble Scatterplot R').normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_|_$/g,'');
+  const blob=new Blob([script],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=name+'.R';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),15000);
+  exportStatus.textContent='R/ggplot2 script downloaded · Embedded data and current layout included.';
+ }catch(e){exportStatus.textContent='R export error: '+e.message;console.error(e);}
+}
+host.__bubbleExport=function(format){if(format==='r')downloadR();else if(format==='pdf'||format==='eps')downloadVector(format);};
+ render();
+}
+function scatter(parent,compact,withRanking){
+ const p=panel(parent,'',compact);
+ const host=el(p,'div','bubble-v8');
+ host.innerHTML=`
+  <div class="bubble-toolbar"><button id="bv8-reset-manual" type="button">Reset bubble position</button></div>
+  <div id="bv8-status" class="bubble-status"></div>
+  <div class="bubble-plot" id="bv8-plot"><div class="heading" id="bv8-title"></div><div class="subtitle" id="bv8-subtitle"></div><div id="bv8-vis"></div><div class="legend-note">Drag bubbles to reposition them · A dashed arrow and white bubble outline show displacement · Click the empty plot area to enlarge</div></div>
+  <div id="bv8-layout-status" class="footnote" role="status"></div>
+  <div class="bubble-stats" ${compact?'hidden':''}><table><thead><tr><th>Programming model</th><th>Aggregated performance (A)</th><th>Portability (P)</th><th>EPD ranking R</th></tr></thead><tbody id="bv8-rows"></tbody></table></div>
+  <p id="bv8-metric-note" class="footnote" ${compact?'hidden':''}></p>
+  <div class="bubble-viewer" id="bv8-viewer" role="dialog" aria-label="Enlarged bubble scatterplot" aria-modal="true" hidden><div class="vc"><button id="bv8-fit" aria-pressed="true">Fit to screen</button><button id="bv8-original" aria-pressed="false">Original size</button><button id="bv8-close">Close ×</button></div><div class="stage" id="bv8-stage"></div><div class="viewnote">Drag a bubble to move it · Click empty plot area or press Esc to close</div></div>`;
+ initBubbleV8(host,{
+  app:data.app,
+  efficiency:efficiencyLabel(),
+  rankingTitle:data.rankingTitle||'Euclidean Pareto Distance (EPD) Ranking Function',
+  models:data.models,
+  platforms:data.platforms,
+  values:data.values
+ });
+}
+
+function ranking(parent,compact){const p=panel(parent,'EPD Ranking',compact),all=metrics(),ranked=all.filter(v=>v.complete).sort((a,b)=>b.R-a.R);note(p,'Euclidean Pareto Distance ranking · '+efficiencyLabel());const table=el(el(p,'div','tablewrap'),'table'),head=el(el(table,'thead'),'tr');['Rank','Programming model','A','P','EPD R'].forEach(v=>el(head,'th','',v));const body=el(table,'tbody');[...ranked,...all.filter(v=>!v.complete)].forEach((v,i)=>{const row=el(body,'tr');[i<ranked.length?i+1:'—',v.name,v.complete?fmt(v.A):'N/A',v.complete?fmt(v.P):'N/A',v.complete?fmt(v.R):'N/A'].forEach(x=>el(row,'td','',x));});}
+function apply(value){const t=value.trim().toLowerCase(),next={...settings},changes=[];let m;if(!t)return'Enter a visualization instruction.';if(/\b(reset|restore defaults)\b/.test(t)){settings=defaults();render();save();return'Settings restored.';}if(/\b(bubble|bubbles|circle|circles)\b/.test(t)){if((m=t.match(/(\d+(?:\.\d+)?)\s*%\s*(smaller|larger|bigger)/))){next.scale*=m[2]==='smaller'?1-Number(m[1])/100:1+Number(m[1])/100;changes.push('bubble size');}else if(/\b(smaller|shrink|reduce)\b/.test(t)){next.scale*=.8;changes.push('bubble size');}else if(/\b(larger|bigger|increase)\b/.test(t)){next.scale*=1.2;changes.push('bubble size');}}if((m=t.match(/(?:font(?: size)?|text size|label font)\s*(?:to|of|=|:)?\s*(\d{1,2})/))){next.font=Math.max(8,Math.min(22,Number(m[1])));changes.push('scatterplot font size');}if(/\b(grid|gridlines|grid lines)\b/.test(t)){if(/\b(hide|remove|without|off|disable)\b/.test(t)){next.grid=false;changes.push('grid hidden');}else if(/\b(show|add|on|enable)\b/.test(t)){next.grid=true;changes.push('grid shown');}}if(/\b(labels|model names)\b/.test(t)){if(/\b(hide|remove|without)\b/.test(t)){next.labels=false;changes.push('labels hidden');}else if(/\b(show|enable)\b/.test(t)){next.labels=true;changes.push('labels shown');}}if(/\blegend\b/.test(t)){if(/\b(hide|remove|without)\b/.test(t)){next.legend=false;changes.push('legend hidden');}else if(/\b(show|enable)\b/.test(t)){next.legend=true;changes.push('legend shown');}}if(/\b(wider|zoom out)\b/.test(t)&&/\b(axis|axes|range|zoom)\b/.test(t)){next.padding=Math.min(3,next.padding*1.3);changes.push('expanded axes');}if(/\b(tighter|zoom in)\b/.test(t)&&/\b(axis|axes|range|zoom)\b/.test(t)){next.padding=Math.max(.6,next.padding*.8);changes.push('tighter axes');}if(/\b(grayscale|greyscale|monochrome)\b/.test(t)){next.palette='grayscale';changes.push('grayscale bubble palette');}else if(/\bblue\b/.test(t)&&/\b(color|palette|bubbles)\b/.test(t)){next.palette='blue';changes.push('blue bubble palette');}else if(/\b(vibrant|bright|colorful)\b/.test(t)){next.palette='vibrant';changes.push('vibrant bubble palette');}else if(/\b(default palette|default colors)\b/.test(t)){next.palette='default';changes.push('default palette');}if(/\bbackground\b/.test(t)){if(/\b(gray|grey)\b/.test(t)){next.background='gray';changes.push('gray scatterplot background');}else if(/\bwhite\b/.test(t)){next.background='white';changes.push('white scatterplot background');}}if(!changes.length)return'Request not applied. Try bubble size, grid, labels, legend or palette.';next.scale=Math.max(.1,Math.min(3,next.scale));settings=next;render();save();return'Applied: '+changes.join(', ')+'.';}
+$('apply').addEventListener('click',()=>{$('feedback').textContent=apply($('prompt').value);save();});$('reset').addEventListener('click',()=>{settings=defaults();$('prompt').value='';$('feedback').textContent='Settings restored.';closeViewer();render();save();});
+function render(){const c=$('content');c.replaceChildren();const active=['bar','heatmap','bubble'].includes($('output').value);$('export-pdf').disabled=!active;$('export-eps').disabled=!active;$('export-r').disabled=!active;$('export-format').disabled=!active;$('export-status').textContent=$('output').value==='heatmap'?'Heatmap: vector PDF, vector EPS, or editable R / ggplot2 script.':$('output').value==='bubble'?'Bubble scatterplot: PDF, EPS, or editable R / ggplot2 script (current bubble positions included).':active?'Bar chart: PDF, EPS, or editable R script.':'Select a single plot to enable export.';try{const mode=$('output').value;if(mode==='all'){const heading=el(c,'div','',data.app+' — Performance Portability Dashboard');heading.style.cssText='text-align:center;font-size:15px;font-weight:700;margin-bottom:12px';const grid=el(c,'div','dash');heatmap(grid,true);bars(grid,true);scatter(grid,true,false);ranking(grid,true);}else if(mode==='heatmap')heatmap(c,false);else if(mode==='bar')bars(c,false);else if(mode==='bubble')scatter(c,false,true);}catch(e){c.replaceChildren();el(c,'p','','Visualization error: '+e.message);}}
+// --- Reproducible, self-contained R / ggplot2 export for the selected bar chart. ---
+function generateRScript(){
+ const rq=v=>JSON.stringify(String(v));
+ const vec=a=>'c('+a.map(rq).join(', ')+')';
+ const numeric=a=>'c('+a.map(v=>v===null?'NA_real_':Number(v).toString()).join(', ')+')';
+ const modelVec=vec(data.models),platformVec=vec(data.platforms);
+ const rawLabel=rq(String(data.efficiencyType||''));
+ const title=rq(data.app);
+ const flat=data.values.flat();
+ const out=[];
+ out.push('# Generated by Performance Portability Analytics v29');
+ out.push('# Standalone editable ggplot2 reproduction of the currently selected Bar chart.');
+ out.push('# Data are embedded; no Excel file or working-directory change is required.');
+ out.push('# Input: A1 = application name; C1 = efficiency type; B2... = platforms; A3... = programming models.');
+ out.push('# Required package: ggplot2 (install.packages("ggplot2") if needed).');
+ out.push('# Efficiencies are percentages on a 0-100 scale; NA represents a missing cell, not zero.');
+ out.push('');
+ out.push('library(ggplot2)');
+ out.push('');
+ out.push('application_name <- '+title);
+ out.push('efficiency_type <- '+rawLabel);
+ out.push('model_names <- '+modelVec);
+ out.push('platform_names <- '+platformVec);
+ out.push('efficiencies <- matrix('+numeric(flat)+',');
+ out.push('  nrow = length(model_names), ncol = length(platform_names), byrow = TRUE,');
+ out.push('  dimnames = list(model_names, platform_names))');
+ out.push('');
+ out.push('# Consistent with the application: C1 empty gives the neutral Efficiency (%) label.');
+ out.push('efficiency_label <- function(type) {');
+ out.push('  type <- trimws(type)');
+ out.push('  if (type == "") return("Efficiency (%)")');
+ out.push('  type <- trimws(sub("[[:space:]]*[(]%[)][[:space:]]*$", "", type))');
+ out.push('  if (type == "") return("Efficiency (%)")');
+ out.push('  if (grepl("efficienc(y|ies)", type, ignore.case = TRUE))');
+ out.push('    return(paste0(type, " (%)"))');
+ out.push('  paste0(type, " Efficiency (%)")');
+ out.push('}');
+ out.push('y_axis_title <- efficiency_label(efficiency_type)');
+ out.push('');
+ out.push('# Performance A is the arithmetic mean of the given percentage efficiencies.');
+ out.push('# Portability P = 100 - 2*population_sd; base R sd() uses sample sd, so');
+ out.push('# we explicitly calculate population sd to reproduce the application.');
+ out.push('# A missing observation makes that model\'s A and P unavailable (NA).');
+ out.push('summarize_row <- function(x) {');
+ out.push('  if (anyNA(x)) return(c(A = NA_real_, P = NA_real_))');
+ out.push('  A <- mean(x)');
+ out.push('  population_sd <- sqrt(mean((x - A)^2))');
+ out.push('  P <- max(0, min(100, 100 - 2*population_sd))');
+ out.push('  c(A = A, P = P)');
+ out.push('}');
+ out.push('summary_values <- t(apply(efficiencies, 1, summarize_row))');
+ out.push('');
+ out.push('# Format to at most 2 decimal places, matching the on-screen headings.');
+ out.push('pct <- function(x) ifelse(is.na(x), "N/A", paste0(as.character(round(x, 2)), "%"))');
+ out.push('strip_labels <- paste0(model_names, "\\nPerformance = ",');
+ out.push('                       pct(summary_values[, "A"]), "\\nPortability = ",');
+ out.push('                       pct(summary_values[, "P"]))');
+ out.push('');
+ out.push('# Long-format data: platform order and model order match the original Excel table.');
+ out.push('plot_data <- data.frame(');
+ out.push('  model = rep(model_names, each = length(platform_names)),');
+ out.push('  platform = rep(platform_names, times = length(model_names)),');
+ out.push('  efficiency = as.vector(t(efficiencies)),');
+ out.push('  stringsAsFactors = FALSE)');
+ out.push('plot_data$model <- factor(plot_data$model, levels = model_names)');
+ out.push('plot_data$platform <- factor(plot_data$platform, levels = platform_names)');
+ out.push('plot_data$model_panel <- factor(plot_data$model, levels = model_names, labels = strip_labels)');
+ out.push('plot_data$bar_label <- ifelse(is.na(plot_data$efficiency), "",');
+ out.push('  paste0(as.character(round(plot_data$efficiency, 1)), "%"))');
+ out.push('');
+ out.push('# RColorBrewer Set2 palette in the same platform order used by the application.');
+ out.push('# Hex codes are included directly: RColorBrewer is not required to run.');
+ out.push('set2 <- c("#66c2a5", "#fc8d62", "#8da0cb", "#e78ac3",');
+ out.push('          "#a6d854", "#ffd92f", "#e5c494", "#b3b3b3")');
+ out.push('platform_colors <- setNames(rep(set2, length.out = length(platform_names)), platform_names)');
+ out.push('');
+ out.push('# All values, plot text and aesthetics below are editable in RStudio.');
+ out.push('bar_width <- 0.7667011');
+ out.push('label_font_size <- 4.1');
+ out.push('panel_background <- "#e2e4e8"');
+ out.push('show_labels <- '+(settings.labels?'TRUE':'FALSE'));
+ out.push('show_legend <- '+(settings.legend?'TRUE':'FALSE'));
+ out.push('show_grid <- '+(settings.grid?'TRUE':'FALSE'));
+ out.push('');
+ out.push('p <- ggplot(plot_data, aes(x = platform, y = efficiency, fill = platform)) +');
+ out.push('  geom_col(width = bar_width, na.rm = TRUE) +');
+ out.push('  facet_grid(. ~ model_panel, switch = "x") +');
+ out.push('  scale_fill_manual(values = platform_colors, breaks = platform_names, drop = FALSE) +');
+ out.push('  scale_x_discrete(drop = FALSE, expand = expansion(add = 0.7)) +');
+ out.push('  scale_y_continuous(limits = c(0, 105), breaks = seq(0, 100, 20),');
+ out.push('                     expand = expansion(mult = c(0, 0))) +');
+ out.push('  labs(title = paste0(application_name, " Bar Chart"),');
+ out.push('       x = "Architectures", y = y_axis_title, fill = NULL) +');
+ out.push('  theme_minimal(base_family = "sans", base_size = 12) +');
+ out.push('  theme(');
+ out.push('    plot.title = element_text(face = "bold", size = 16, hjust = 0.5),');
+ out.push('    strip.text.x = element_text(face = "bold", size = 10, lineheight = 1.05),');
+ out.push('    strip.background = element_rect(fill = "white", color = NA),');
+ out.push('    panel.background = element_rect(fill = panel_background, color = NA),');
+ out.push('    panel.spacing.x = grid::unit(0.13, "cm"),');
+ out.push('    panel.grid.major = if (show_grid) element_line(color = "#e3e6eb", size = 0.35) else element_blank(),');
+ out.push('    panel.grid.minor = if (show_grid) element_line(color = "#edf0f3", size = 0.2) else element_blank(),');
+ out.push('    axis.text.x = element_blank(),');
+ out.push('    axis.ticks.x = element_blank(),');
+ out.push('    axis.title.x = element_text(face = "bold"),');
+ out.push('    axis.title.y = element_text(face = "bold"),');
+ out.push('    legend.position = if (show_legend) "bottom" else "none",');
+ out.push('    legend.text = element_text(size = 11),');
+ out.push('    legend.key = element_blank(),');
+ out.push('    plot.margin = margin(10, 12, 10, 12)');
+ out.push('  )');
+ out.push('');
+ out.push('if (show_labels) {');
+ out.push('  p <- p + geom_text(data = plot_data,');
+ out.push('    mapping = aes(x = platform, y = efficiency, label = bar_label),');
+ out.push('    inherit.aes = FALSE, angle = 90,');
+ out.push('    hjust = 1.12, vjust = 0.5, fontface = "bold",');
+ out.push('    size = label_font_size, color = "#171717", na.rm = TRUE)');
+ out.push('}');
+ out.push('print(p)');
+ out.push('');
+ out.push('# Save a publication-quality VECTOR PDF. The entire figure is exported.');
+ out.push('# Optionally uncomment the EPS line to generate Encapsulated PostScript.');
+ out.push('figure_width <- max(6.6, 2.15 * length(model_names) + 0.6)');
+ out.push('figure_height <- 5.8');
+ out.push('file_stem <- gsub("(^_+|_+$)", "", gsub("[^[:alnum:]]+", "_", paste0(application_name, "_Bar_Chart")))');
+ out.push('# Use a new filename for each run to avoid conflicts with a PDF open in a viewer.');
+ out.push('# Default output folder: your Windows Downloads folder (not RStudio working directory).');
+ out.push('# On other systems, try ~/Downloads. Adjust output_dir if your Downloads folder is redirected.');
+ out.push('home_dir <- if (.Platform$OS.type == "windows") Sys.getenv("USERPROFILE") else Sys.getenv("HOME")');
+ out.push('if (!nzchar(home_dir)) home_dir <- path.expand("~")');
+ out.push('output_dir <- file.path(home_dir, "Downloads")');
+ out.push('if (!dir.exists(output_dir)) {');
+ out.push('  message("Downloads directory not found: ", output_dir, "; using a temporary folder.")');
+ out.push('  output_dir <- tempdir()');
+ out.push('}');
+ out.push('# Test that the directory really accepts new files (file.access alone is insufficient).');
+ out.push('test_file <- tempfile(pattern = "ppa_write_test_", tmpdir = output_dir)');
+ out.push('if (!isTRUE(tryCatch(file.create(test_file), warning = function(e) FALSE, error = function(e) FALSE))) {');
+ out.push('  message("Downloads directory is not writable; using a temporary folder.")');
+ out.push('  output_dir <- tempdir()');
+ out.push('} else {');
+ out.push('  unlink(test_file)');
+ out.push('}');
+ out.push('run_id <- format(Sys.time(), "%Y%m%d_%H%M%S")');
+ out.push('pdf_file <- file.path(output_dir, paste0(file_stem, "_R_", run_id, ".pdf"))');
+ out.push('');
+ out.push('# Optional EPS export. Uncomment this block to create EPS BEFORE the PDF device is opened.');
+ out.push('# eps_file <- sub("[.]pdf$", ".eps", pdf_file)');
+ out.push('# grDevices::postscript(eps_file, onefile = FALSE, paper = "special",');
+ out.push('#   width = figure_width, height = figure_height, horizontal = FALSE)');
+ out.push('# print(p)');
+ out.push('# grDevices::dev.off()');
+ out.push('');
+ out.push('# Explicit graphics device: print(p) draws the ggplot, dev.off() closes it.');
+ out.push('# If the chosen folder is unavailable, fall back to R temporary storage.');
+ out.push('pdf_open <- tryCatch({');
+ out.push('  grDevices::pdf(pdf_file, width = figure_width, height = figure_height)');
+ out.push('  TRUE');
+ out.push('}, error = function(e) {');
+ out.push('  message("PDF unavailable in ", output_dir, ": ", conditionMessage(e))');
+ out.push('  FALSE');
+ out.push('})');
+ out.push('if (!pdf_open) {');
+ out.push('  output_dir <- tempdir()');
+ out.push('  pdf_file <- file.path(output_dir, paste0(file_stem, "_R_", run_id, ".pdf"))');
+ out.push('  grDevices::pdf(pdf_file, width = figure_width, height = figure_height)');
+ out.push('}');
+ out.push('print(p)');
+ out.push('message("PDF saved to: ", normalizePath(pdf_file, winslash = "/", mustWork = FALSE))');
+ out.push('');
+ out.push('# Close the PDF graphics device. Keep this as the final script command.');
+ out.push('dev.off()');
+ return out.join('\n');
+}
+function downloadRScript(){
+ try{
+  const script=generateRScript();
+  const blob=new Blob([script],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  const stem=String(data.app+' Bar Chart').normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_|_$/g,'')||'Bar_Chart';
+  a.href=url;a.download=stem+'.R';document.body.appendChild(a);a.click();a.remove();
+  $('export-status').textContent='Editable R/ggplot2 script generated with embedded data and C1 efficiency metadata.';
+  setTimeout(()=>URL.revokeObjectURL(url),12000);
+ }catch(err){$('export-status').textContent='R script export error: '+err.message;}
+}
+$('export-r').addEventListener('click',downloadRScript);
+
+/* Heatmap export prototype v1. The SVG is our vector master: PDF and EPS
+   are generated from the same live text, rects and lines, without rasterizing. */
+function heatOps(){
+ const g=document.querySelector('#content .heat-shell svg');
+ if(!g)throw Error('Choose Heatmap from Select output.');
+ const W=Number(g.getAttribute('width')),H=Number(g.getAttribute('height'));
+ const ops=[];
+ const rgb=c=>{if(c==='#fff'||c==='white')return[1,1,1];if(c==='#333')return[.2,.2,.2];
+ const match=String(c).match(/^#([a-f0-9]{6})$/i);
+ if(match)return [0,2,4].map(k=>parseInt(match[1].slice(k,k+2),16)/255);
+ const short=String(c).match(/^#([a-f0-9]{3})$/i);
+ if(short)return [...short[1]].map(v=>parseInt(v+v,16)/255);
+ const vals=String(c).match(/\d+(?:\.\d+)?/g);
+ return vals?vals.slice(0,3).map(x=>Number(x)/255):[0,0,0];};
+ const pushRect=(x,y,w,h,fill,stroke,sw)=>{
+  if(fill&&fill!=='none')ops.push({kind:'rect',x,y,w,h,c:rgb(fill)});
+  if(stroke&&stroke!=='none'&&sw)ops.push({kind:'outline',x,y,w,h,c:rgb(stroke),sw});
+ };
+ for(const e of g.querySelectorAll('rect,line,text')){
+  if(e.closest('defs'))continue;
+  const a=n=>Number(e.getAttribute(n)||0),tag=e.localName;
+  if(tag==='rect'){
+   const x=a('x'),y=a('y'),w=a('width'),h=a('height'),fill=e.getAttribute('fill')||'none';
+   if(fill.startsWith('url(')){
+    // Reconstruct the same white -> steelblue legend as narrow vector strips.
+    const end=[70/255,130/255,180/255],steps=256;
+    for(let k=0;k<steps;k++){
+      const t=1-(k+.5)/steps;
+      const col=end.map(v=>1+(v-1)*t);
+      ops.push({kind:'rect',x,y:y+k*h/steps,w,h:h/steps+.03,c:col});
+    }
+   }else pushRect(x,y,w,h,fill,e.getAttribute('stroke'),a('stroke-width'));
+  }else if(tag==='line')ops.push({kind:'line',x:a('x1'),y:a('y1'),x2:a('x2'),y2:a('y2'),sw:a('stroke-width')||.7,c:rgb(e.getAttribute('stroke')||'#000')});
+  else if(tag==='text')ops.push({kind:'text',t:e.textContent,x:a('x'),y:a('y'),size:a('font-size')||13,bold:a('font-weight')>=600,anchor:e.getAttribute('text-anchor')||'start',c:rgb(e.getAttribute('fill')||'#000')});
+ }
+ return{W,H,ops};
+}
+function vectorHeatBlob(format){
+ const {W,H,ops}=heatOps(),scale=.75;
+ const n=x=>Number(x).toFixed(3),col=c=>c.map(n).join(' '),safe=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7e]/g,'?');
+ const esc=s=>'('+safe(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')+')';
+ if(format==='eps'){
+  const cmd=[];
+  for(const o of ops){cmd.push(col(o.c)+' setrgbcolor');
+   if(o.kind==='rect')cmd.push(`newpath ${n(o.x)} ${n(o.y)} ${n(o.w)} ${n(o.h)} rectfill`);
+   else if(o.kind==='outline')cmd.push(`${n(o.sw)} setlinewidth newpath ${n(o.x)} ${n(o.y)} ${n(o.w)} ${n(o.h)} rectstroke`);
+   else if(o.kind==='line')cmd.push(`${n(o.sw)} setlinewidth newpath ${n(o.x)} ${n(o.y)} moveto ${n(o.x2)} ${n(o.y2)} lineto stroke`);
+   else{
+    cmd.push('gsave',`/${o.bold?'Helvetica-Bold':'Helvetica'} findfont ${n(o.size)} scalefont setfont`,`${n(o.x)} ${n(o.y)} translate`,'1 -1 scale','0 0 moveto');
+    if(o.anchor!=='start')cmd.push(`${esc(o.t)} stringwidth pop ${o.anchor==='middle'?'2 div':'1 mul'} neg 0 rmoveto`);
+    cmd.push(esc(o.t)+' show','grestore');
+   }
+  }
+  const eps=['%!PS-Adobe-3.0 EPSF-3.0','%%Creator: Performance Portability Analytics',`%%BoundingBox: 0 0 ${Math.ceil(W*scale)} ${Math.ceil(H*scale)}`,'%%LanguageLevel: 2','%%EndComments','gsave',`${n(scale)} ${n(scale)} scale`,`0 ${n(H)} translate`,'1 -1 scale',...cmd,'grestore','%%EOF',''].join('\n');
+  return new Blob([eps],{type:'application/postscript'});
+ }
+ const ctx=document.createElement('canvas').getContext('2d');
+ const cmd=[];
+ for(const o of ops){cmd.push(col(o.c)+(o.kind==='outline'||o.kind==='line'?' RG':' rg'));
+  if(o.kind==='rect')cmd.push(`${n(o.x)} ${n(o.y)} ${n(o.w)} ${n(o.h)} re f`);
+  else if(o.kind==='outline')cmd.push(`${n(o.sw)} w ${n(o.x)} ${n(o.y)} ${n(o.w)} ${n(o.h)} re S`);
+  else if(o.kind==='line')cmd.push(`${n(o.sw)} w ${n(o.x)} ${n(o.y)} m ${n(o.x2)} ${n(o.y2)} l S`);
+  else{
+   ctx.font=(o.bold?'bold ':'')+o.size+'px Arial';const tw=ctx.measureText(o.t).width;
+   const x=o.x-(o.anchor==='middle'?tw/2:o.anchor==='end'?tw:0);
+   cmd.push(`BT /${o.bold?'F2':'F1'} ${n(o.size)} Tf 1 0 0 -1 ${n(x)} ${n(o.y)} Tm ${esc(o.t)} Tj ET`);
+  }
+ }
+ const body=`q ${n(scale)} 0 0 ${n(-scale)} 0 ${n(H*scale)} cm\n${cmd.join('\n')}\nQ\n`;
+ const enc=new TextEncoder();
+ const objs=[null,'<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(W*scale)} ${n(H*scale)}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>`,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',`<< /Length ${enc.encode(body).length} >>\nstream\n${body}endstream`];
+ let pdf='%PDF-1.4\n';const offsets=[0];
+ for(let i=1;i<objs.length;i++){offsets.push(enc.encode(pdf).length);pdf+=`${i} 0 obj\n${objs[i]}\nendobj\n`;}
+ const xref=enc.encode(pdf).length;pdf+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`;
+ for(let i=1;i<objs.length;i++)pdf+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+ pdf+=`trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+ return new Blob([enc.encode(pdf)],{type:'application/pdf'});
+}
+function heatRScript(){
+ const v=x=>JSON.stringify(String(x)),vec=a=>'c('+a.map(v).join(', ')+')';
+ const name=v(data.app),type=v(data.efficiencyType||''),mods=vec(data.models),plats=vec(data.platforms);
+ const raw=data.models.flatMap((_,i)=>data.platforms.map((__,j)=>{
+  const z=data.rawValues?.[i]?.[j];return z===null||z===undefined||String(z).trim()===''?(data.values[i][j]===null?'':String(data.values[i][j])):String(z);
+ }));
+ const rawVec=vec(raw);
+ return String.raw`# Performance Portability Analytics — editable heatmap (ggplot2)
+# A1 = application name, C1 = efficiency type; rows = models; columns = platforms.
+# Observed values: 71 or 71%; imputed: *80; structural: X; missing: blank/NA.
+# The data below are embedded: no external Excel or CSV file is needed.
+library(ggplot2)
+application_name <- ${name}
+efficiency_type <- ${type}
+model_names <- ${mods}
+platform_names <- ${plats}
+raw_values <- matrix(${rawVec}, nrow = length(model_names), byrow = TRUE,
+  dimnames = list(model_names, platform_names))
+
+# Arrange rows as platforms (top to bottom), columns as models.
+plot_data <- data.frame(
+  Model = rep(model_names, each = length(platform_names)),
+  Platform = rep(platform_names, times = length(model_names)),
+  Raw = as.vector(t(raw_values)), stringsAsFactors = FALSE)
+plot_data$Raw <- trimws(plot_data$Raw)
+plot_data$CellType <- ifelse(plot_data$Raw == "" | toupper(plot_data$Raw) == "NA", "missing",
+  ifelse(toupper(plot_data$Raw) == "X", "structural",
+  ifelse(grepl("^\\*[0-9.]+%?$", plot_data$Raw), "imputed", "observed")))
+plot_data$NumericValue <- suppressWarnings(as.numeric(gsub("[%*]", "", plot_data$Raw)))
+plot_data$NumericValue[plot_data$CellType %in% c("missing", "structural")] <- NA_real_
+plot_data$Label <- ifelse(plot_data$CellType == "structural", "X",
+  ifelse(is.na(plot_data$NumericValue), "", paste0(
+    ifelse(plot_data$CellType == "imputed", "*", ""),
+    format(round(plot_data$NumericValue, 2), trim = TRUE, scientific = FALSE), "%")))
+plot_data$LabelColor <- ifelse(plot_data$CellType == "structural", "white", "black")
+plot_data$LabelFace <- ifelse(plot_data$CellType == "imputed", "bold", "plain")
+plot_data$Model <- factor(plot_data$Model, levels = model_names)
+plot_data$Platform <- factor(plot_data$Platform, levels = rev(platform_names))
+
+label_efficiency <- function(x) {
+  x <- trimws(x)
+  if (!nzchar(x)) return("Efficiency (%)")
+  x <- trimws(sub("[[:space:]]*\\(%\\)$", "", x))
+  if (grepl("efficienc(y|ies)", x, ignore.case = TRUE)) {
+    return(paste0(x, " (%)"))
+  } else {
+    return(paste0(x, " Efficiency (%)"))
+  }
+}
+legend_title <- label_efficiency(efficiency_type)
+
+p <- ggplot(plot_data, aes(x = Model, y = Platform)) +
+  geom_tile(aes(fill = NumericValue), color = "white", size = 0.45) +
+  scale_fill_gradient(low = "white", high = "steelblue", na.value = "gray20",
+    limits = c(0, 100), name = legend_title) +
+  geom_text(aes(label = Label, color = LabelColor, fontface = LabelFace),
+    size = 6, show.legend = FALSE) +
+  scale_color_identity() +
+  scale_x_discrete(position = "top") +
+  labs(title = paste0(application_name, " Heatmap"), subtitle = legend_title,
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", size = 19, hjust = 0.5),
+    plot.subtitle = element_text(face = "bold", size = 16, hjust = 0.5),
+    axis.text.x = element_text(face = "bold", size = 13),
+    axis.text.y = element_text(face = "bold", size = 13),
+    panel.grid = element_blank(),
+    legend.title = element_text(face = "bold"),
+    plot.margin = margin(12, 18, 12, 15))
+print(p)
+
+# Download-folder output, with fallback if unavailable; change output_dir if required.
+home_dir <- if (.Platform$OS.type == "windows") Sys.getenv("USERPROFILE") else Sys.getenv("HOME")
+if (!nzchar(home_dir)) home_dir <- path.expand("~")
+output_dir <- file.path(home_dir, "Downloads")
+if (!dir.exists(output_dir)) output_dir <- tempdir()
+test_file <- tempfile(pattern = "ppa_write_", tmpdir = output_dir)
+if (!isTRUE(tryCatch(file.create(test_file), warning = function(e) FALSE,
+                    error = function(e) FALSE))) {
+  output_dir <- tempdir()
+} else {
+  unlink(test_file)
+}
+file_stem <- gsub("[^A-Za-z0-9]+", "_", paste0(application_name, "_Heatmap_R"))
+pdf_file <- file.path(output_dir, paste0(file_stem, "_", format(Sys.time(), "%Y%m%d_%H%M%S"), ".pdf"))
+figure_width <- max(7, 1.2 * length(model_names) + 3.0)
+figure_height <- max(5, 0.36 * length(platform_names) + 2.4)
+grDevices::pdf(pdf_file, width = figure_width, height = figure_height)
+print(p)
+message("PDF saved to: ", pdf_file)
+# To write EPS instead, use cairo_ps() in place of pdf(), with a .eps filename.
+dev.off()
+`;
+}
+function downloadHeatExport(format){
+ try{
+  const stem=(String(data.app)+'_Heatmap').normalize('NFKD').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+  const blob=format==='r'?new Blob([heatRScript()],{type:'text/plain;charset=utf-8'}):vectorHeatBlob(format);
+  const ext=format==='r'?'R':format,link=document.createElement('a'),url=URL.createObjectURL(blob);
+  link.href=url;link.download=stem+'.'+ext;document.body.appendChild(link);link.click();link.remove();
+  $('export-status').textContent='Heatmap '+ext.toUpperCase()+' exported (entire figure).';
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+ }catch(err){$('export-status').textContent='Heatmap export error: '+err.message;}
+}
+window.__ppaHeatExport=downloadHeatExport;
+
+restore();
+})();
+</script>
+<script>
+/* Self-contained vector PDF exporter. No canvas rasterization or network dependency. */
+(function(){
+'use strict';
+const btn=document.getElementById('export-pdf');
+const report=document.getElementById('export-status');
+if(!btn)return;
+const palette={};
+function ascii(v){return String(v).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,'?');}
+function escaped(t){return '('+ascii(t).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')+')';}
+function parseColor(v){
+ const temp=document.createElement('span');temp.style.color=v;document.body.appendChild(temp);
+ const s=getComputedStyle(temp).color;temp.remove();
+ const q=s.match(/\d+(?:\.\d+)?/g)||['0','0','0'];return q.slice(0,3).map(x=>Math.min(1,Number(x)/255));
+}
+function makePDF(){
+ const chart=document.querySelector('#content .bar-chart');
+ if(!chart)throw Error('Select Bar chart before exporting.');
+ const bb=chart.getBoundingClientRect(),W=Math.ceil(chart.offsetWidth),H=Math.ceil(chart.offsetHeight);
+ const scale=.75;
+ const operations=[];
+ const box=e=>{const r=e.getBoundingClientRect();return{x:r.left-bb.left,y:r.top-bb.top,w:r.width,h:r.height};};
+ function rgb(c,stroke=false){const q=parseColor(c);operations.push(q.map(v=>v.toFixed(4)).join(' ')+(stroke?' RG':' rg'));}
+ function rect(x,y,w,h,c){rgb(c);operations.push([x,y,w,h].map(v=>v.toFixed(3)).join(' ')+' re f');}
+ function line(x1,y1,x2,y2,c,width=.7){rgb(c,true);operations.push(width+' w '+x1.toFixed(3)+' '+y1.toFixed(3)+' m '+x2.toFixed(3)+' '+y2.toFixed(3)+' l S');}
+ const measure=document.createElement('canvas').getContext('2d');
+ function text(t,x,baseline,size,weight=400,align='left',color='#172033',vertical=false){
+  const value=ascii(t);if(!value)return;
+  const font=(weight>=600?'Helvetica-Bold':'Helvetica');
+  measure.font=(weight>=600?'bold ':'')+size+'px Arial';
+  let tw=measure.measureText(value).width;
+  if(!vertical){if(align==='center')x-=tw/2;else if(align==='right')x-=tw;}
+  rgb(color);
+  const m=vertical?'0 -1 -1 0':'1 0 0 -1';
+  operations.push(`BT /${font==='Helvetica-Bold'?'F2':'F1'} ${size.toFixed(3)} Tf ${m} ${x.toFixed(3)} ${baseline.toFixed(3)} Tm ${escaped(value)} Tj ET`);
+ }
+ function domText(e,opts={}){
+  if(!e)return;
+  const r=box(e),s=getComputedStyle(e),fs=parseFloat(s.fontSize)||12,weight=Number(s.fontWeight)||((s.fontWeight==='bold')?700:400),c=s.color;
+  const align=opts.align||s.textAlign||'left';
+  if(opts.vertical){text(e.textContent,r.x+r.w/2,r.y+r.h-2,fs,weight,'left',c,true);return;}
+  let x=r.x;if(align==='center')x+=r.w/2;if(align==='right')x+=r.w;
+  text(e.textContent,x,r.y+r.h*.78,fs,weight,align,c);
+ }
+ rect(0,0,W,H,'#ffffff');
+ domText(chart.querySelector('.bar-chart-title'),{align:'center'});
+ domText(chart.querySelector('.bar-ytitle'),{vertical:true});
+ chart.querySelectorAll('.bar-model').forEach(model=>{
+  domText(model.querySelector('.bar-modelname'),{align:'center'});
+  model.querySelectorAll('.bar-summary').forEach(e=>domText(e,{align:'center'}));
+  const plot=model.querySelector('.bar-plotline'),r=box(plot);
+  rect(r.x,r.y,r.w,r.h,'#e2e4e8');
+  const gapX=18;
+  for(let x=r.x;x<r.x+r.w;x+=gapX)line(x,r.y,x,r.y+r.h,'#edf0f3',.7);
+  const gapY=r.h/5.25;
+  for(let y=r.y;y<r.y+r.h;y+=gapY)line(r.x,y,r.x+r.w,y,'#e3e6eb',.7);
+  line(r.x,r.y+r.h,r.x+r.w,r.y+r.h,'#aab4be',.8);
+  if(model===chart.querySelector('.bar-model'))plot.querySelectorAll('.bar-ticks span').forEach(e=>domText(e,{align:'right'}));
+  model.querySelectorAll('.bar-rect').forEach(bar=>{
+   const b=box(bar);rect(b.x,b.y,b.w,b.h,getComputedStyle(bar).backgroundColor);
+   const label=bar.querySelector('.bar-value');
+   if(label){
+    const f=parseFloat(getComputedStyle(label).fontSize)||15;
+    // Vertical text runs upward, with its glyphs kept as vector text.
+    text(label.textContent,b.x+b.w/2+f*.35,b.y+Math.min(b.h-3, Math.max(45,b.h*.60)),f,700,'left','#171717',true);
+   }
+  });
+ });
+ domText(chart.querySelector('.bar-xname'),{align:'center'});
+ chart.querySelectorAll('.bar-legenditem').forEach(item=>{
+  const sw=item.querySelector('.bar-swatch'),txt=item.querySelector('span:last-child');
+  if(sw){const r=box(sw);rect(r.x,r.y,r.w,r.h,getComputedStyle(sw).backgroundColor);}
+  if(txt)domText(txt);
+ });
+ const note=chart.querySelector('.bar-hint');if(note)domText(note,{align:'center'});
+ const body=`q ${scale} 0 0 ${-scale} 0 ${(H*scale).toFixed(3)} cm\n${operations.join('\n')}\nQ\n`;
+ const enc=new TextEncoder();
+ const objects=[null,
+ `<< /Type /Catalog /Pages 2 0 R >>`,
+ `<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,
+ `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${(W*scale).toFixed(3)} ${(H*scale).toFixed(3)}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>`,
+ `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`,
+ `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`,
+ `<< /Length ${enc.encode(body).length} >>\nstream\n${body}endstream`
+ ];
+ let output='%PDF-1.4\n',offsets=[0];
+ for(let i=1;i<objects.length;i++){offsets.push(enc.encode(output).length);output+=`${i} 0 obj\n${objects[i]}\nendobj\n`;}
+ const xref=enc.encode(output).length;
+ output+=`xref\n0 ${objects.length}\n0000000000 65535 f \n`;
+ for(let i=1;i<objects.length;i++)output+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+ output+=`trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+ return new Blob([enc.encode(output)],{type:'application/pdf'});
+}
+btn.addEventListener('click',()=>{
+ try{
+  const blob=makePDF(),url=URL.createObjectURL(blob),a=document.createElement('a');
+  const title=document.querySelector('#content .bar-chart-title')?.textContent||'Performance_Portability_Bar_Chart';
+  a.href=url;a.download=ascii(title).trim().replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_|_$/g,'')+'.pdf';
+  document.body.appendChild(a);a.click();a.remove();
+  report.textContent='Vector PDF generated. The entire chart is included.';
+  setTimeout(()=>URL.revokeObjectURL(url),12000);
+ }catch(e){report.textContent='PDF export error: '+e.message;}
+});
+})();
+
+
+</script>
+<script>
+/* Browser-side EPS Level 2 vector exporter for the currently displayed bar chart. */
+(function(){
+'use strict';
+const btn=document.getElementById('export-eps');
+const report=document.getElementById('export-status');
+if(!btn)return;
+function ascii(v){return String(v).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,'?');}
+function escaped(v){return '('+ascii(v).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')+')';}
+function rgb(s){
+ const tmp=document.createElement('span');tmp.style.color=s;document.body.appendChild(tmp);
+ const a=(getComputedStyle(tmp).color.match(/\d+(?:\.\d+)?/g)||['0','0','0']).slice(0,3).map(x=>Math.min(1,Number(x)/255));tmp.remove();
+ return a.map(v=>v.toFixed(5)).join(' ');
+}
+const n=v=>Number(v).toFixed(3);
+function eps(){
+ const chart=document.querySelector('#content .bar-chart');
+ if(!chart)throw Error('Select Bar chart before exporting.');
+ const bounds=chart.getBoundingClientRect(),W=Math.ceil(chart.offsetWidth),H=Math.ceil(chart.offsetHeight);
+ const scale=.75,wp=W*scale,hp=H*scale;
+ const cmds=[];
+ function box(e){const r=e.getBoundingClientRect();return{x:r.left-bounds.left,y:r.top-bounds.top,w:r.width,h:r.height};}
+ function fill(x,y,w,h,c){cmds.push(rgb(c)+' setrgbcolor',`newpath ${n(x)} ${n(y)} moveto ${n(w)} 0 rlineto 0 ${n(h)} rlineto ${n(-w)} 0 rlineto closepath fill`);}
+ function line(x1,y1,x2,y2,c,w=.7){cmds.push(`${rgb(c)} setrgbcolor`,`${n(w)} setlinewidth`,`newpath ${n(x1)} ${n(y1)} moveto ${n(x2)} ${n(y2)} lineto stroke`);}
+ function text(str,x,baseline,size,weight=400,align='left',color='#172033',vertical=false){
+  const s=escaped(str);if(s==='()')return;
+  cmds.push('gsave',rgb(color)+' setrgbcolor',`/${weight>=600?'Helvetica-Bold':'Helvetica'} findfont ${n(size)} scalefont setfont`,`${n(x)} ${n(baseline)} translate`,vertical?'[0 -1 -1 0 0 0] concat':'[1 0 0 -1 0 0] concat');
+  if(!vertical){cmds.push(`0 0 moveto ${s} dup stringwidth pop ${align==='center'?'2 div neg':align==='right'?'neg':'0 mul'} 0 rmoveto`);}
+  else{cmds.push('0 0 moveto');}
+  cmds.push(`${s} show`,'grestore');
+ }
+ function domText(node,opts={}){
+  if(!node)return;
+  const b=box(node),s=getComputedStyle(node),size=parseFloat(s.fontSize)||12,weight=Number(s.fontWeight)||(s.fontWeight==='bold'?700:400),align=opts.align||s.textAlign||'left';
+  if(opts.vertical){text(node.textContent,b.x+b.w/2,b.y+b.h-2,size,weight,'left',s.color,true);return;}
+  let x=b.x;if(align==='center')x+=b.w/2;if(align==='right')x+=b.w;
+  text(node.textContent,x,b.y+b.h*.78,size,weight,align,s.color);
+ }
+ fill(0,0,W,H,'#ffffff');
+ domText(chart.querySelector('.bar-chart-title'),{align:'center'});
+ domText(chart.querySelector('.bar-ytitle'),{vertical:true});
+ chart.querySelectorAll('.bar-model').forEach((model,i)=>{
+  domText(model.querySelector('.bar-modelname'),{align:'center'});
+  model.querySelectorAll('.bar-summary').forEach(e=>domText(e,{align:'center'}));
+  const plot=model.querySelector('.bar-plotline'),r=box(plot);
+  fill(r.x,r.y,r.w,r.h,'#e2e4e8');
+  for(let x=r.x;x<r.x+r.w;x+=18)line(x,r.y,x,r.y+r.h,'#edf0f3');
+  for(let y=r.y;y<r.y+r.h;y+=r.h/5.25)line(r.x,y,r.x+r.w,y,'#e3e6eb');
+  line(r.x,r.y+r.h,r.x+r.w,r.y+r.h,'#aab4be',.8);
+  if(i===0)plot.querySelectorAll('.bar-ticks span').forEach(e=>domText(e,{align:'right'}));
+  model.querySelectorAll('.bar-rect').forEach(bar=>{
+   const b=box(bar);fill(b.x,b.y,b.w,b.h,getComputedStyle(bar).backgroundColor);
+   const label=bar.querySelector('.bar-value');if(label){const fs=parseFloat(getComputedStyle(label).fontSize)||15;
+    text(label.textContent,b.x+b.w/2+fs*.35,b.y+Math.min(b.h-3,Math.max(45,b.h*.60)),fs,700,'left','#171717',true);
+   }
+  });
+ });
+ domText(chart.querySelector('.bar-xname'),{align:'center'});
+ chart.querySelectorAll('.bar-legenditem').forEach(item=>{
+  const sw=item.querySelector('.bar-swatch'),txt=item.querySelector('span:last-child');
+  if(sw){const r=box(sw);fill(r.x,r.y,r.w,r.h,getComputedStyle(sw).backgroundColor);}if(txt)domText(txt);
+ });
+ domText(chart.querySelector('.bar-hint'),{align:'center'});
+ const title=ascii(chart.querySelector('.bar-chart-title')?.textContent||'Bar Chart').replace(/[\r\n]/g,' ').replace(/[^\x20-\x7e]/g,'');
+ const ep=['%!PS-Adobe-3.0 EPSF-3.0',`%%Title: ${title}`,`%%Creator: Performance Portability Analytics`, '%%LanguageLevel: 2',`%%BoundingBox: 0 0 ${Math.ceil(wp)} ${Math.ceil(hp)}`,`%%HiResBoundingBox: 0 0 ${n(wp)} ${n(hp)}`,'%%Pages: 1','%%DocumentNeededResources: font Helvetica Helvetica-Bold','%%EndComments','%%BeginProlog','%%EndProlog','%%Page: 1 1','gsave',`${n(scale)} ${n(scale)} scale`,`0 ${n(H)} translate`,`1 -1 scale`,...cmds,'grestore','%%EOF',''].join('\n');
+ return new Blob([ep],{type:'application/postscript'});
+}
+btn.addEventListener('click',()=>{
+ try{
+  const blob=eps(),url=URL.createObjectURL(blob),a=document.createElement('a');
+  const title=document.querySelector('#content .bar-chart-title')?.textContent||'Performance_Portability_Bar_Chart';
+  a.href=url;a.download=ascii(title).trim().replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_|_$/g,'')+'.eps';
+  document.body.appendChild(a);a.click();a.remove();
+  report.textContent='Vector EPS generated. The entire chart is included.';
+  setTimeout(()=>URL.revokeObjectURL(url),12000);
+ }catch(e){report.textContent='EPS export error: '+e.message;}
+});
+})();
+
+
+</script><script>
+/* The single compact export dropdown dispatches to the approved vector exporters. */
+(function(){
+'use strict';
+const select=document.getElementById('export-format');
+if(!select)return;
+select.addEventListener('change',function(){
+ const format=select.value;
+ select.value='';
+ if(format!=='pdf'&&format!=='eps'&&format!=='r')return;
+ if(document.getElementById('output').value==='heatmap' && typeof window.__ppaHeatExport==='function'){window.__ppaHeatExport(format);return;}
+ if(document.getElementById('output').value==='bubble'){
+   const host=document.querySelector('#content .bubble-v8');
+   if(host&&typeof host.__bubbleExport==='function'){host.__bubbleExport(format);return;}
+   document.getElementById('export-status').textContent='Bubble export unavailable: open Bubble scatterplot again.';
+   return;
+ }
+ const btn=document.getElementById('export-'+format);
+ if(btn&&!btn.disabled)btn.click();
+});
+})();
+</script>
+</body></html>

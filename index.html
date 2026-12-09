@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Performance Portability Analytics — v39 Integrated</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Performance Portability Analytics — v40 Dashboard — Harmonized Titles — Demo.xlsx</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef1f5;font:14px Arial,Helvetica,sans-serif;color:#172033}.shell{display:flex;max-width:1550px;margin:15px auto;min-height:650px;background:white;border:1px solid #dce2ea;border-radius:11px;overflow:hidden}.side{width:225px;flex-shrink:0;background:#f0f2f6;border-right:1px solid #dce1e9;padding:15px;display:flex;flex-direction:column;gap:17px}.main{flex:1;min-width:0;padding:15px}.side label{display:block;font-size:12px;font-weight:bold;margin:0 0 6px}.side select,.side textarea,.side button{width:100%;font:13px Arial;padding:9px;background:white;color:#172033;border:1px solid #cbd3df;border-radius:7px}.side button{cursor:pointer}.side .primary{background:#ff4b4b;color:white;border:0;font-weight:bold}.help{font-size:11px;color:#64748b;line-height:1.5;overflow-wrap:anywhere}.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.panel{min-width:0;border:1px solid #dce1e9;border-radius:9px;padding:12px;background:white;overflow:hidden}.panel h3{text-align:center;font-size:13px;margin:0 0 10px}.single{max-width:1200px;margin:auto}.note{text-align:center;font-size:12px;color:#475569;line-height:1.45;margin:8px 0}svg{width:100%;height:auto;display:block}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:8px 6px;border-bottom:1px solid #e5e7eb;text-align:left}
 .bar-panel{padding:8px}.bar-shell{width:100%;overflow-x:auto;overflow-y:hidden;cursor:zoom-in;border-radius:5px}.bar-shell:focus-visible{outline:3px solid #2563eb;outline-offset:-3px}.bar-chart{width:var(--chart-width,1010px);min-width:var(--chart-width,1010px);padding:12px 4px 6px;background:white}.bar-chart-title{text-align:center;font-size:18px;font-weight:700;margin-bottom:16px}.bar-toprow{display:grid;grid-template-columns:58px minmax(0,1fr)}.bar-leftmargin{position:relative}.bar-ytitle{position:absolute;top:70px;bottom:9px;left:0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:15px;white-space:nowrap}.bar-models{display:grid;gap:8px;grid-template-columns:repeat(var(--models),minmax(0,1fr))}.bar-model{min-width:0;text-align:center}.bar-modelhead{height:90px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;white-space:nowrap}.bar-modelname{font-weight:700;font-size:16px}.bar-summary{font-size:clamp(11.7px,1.521vw,16.9px);font-weight:700;letter-spacing:-.1px}.bar-summary+.bar-summary{margin-top:-2px}.bar-plotline{height:310px;display:flex;align-items:flex-end;position:relative;border-bottom:1px solid #aab4be;background-color:#e2e4e8;background-image:repeating-linear-gradient(to top,#e3e6eb 0 1px,transparent 1px calc(100% / 5.25)),repeating-linear-gradient(to right,#edf0f3 0 1px,transparent 1px 18px)}.bar-bars{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(1px,.35vw,5px);padding:0 4px}.bar-rect{position:relative;width:clamp(12px,2.4vw,31px);min-width:0;min-height:0;flex:0 1 31px;transition:filter .15s}.bar-rect:hover{filter:brightness(.9)}.bar-value{position:absolute;top:8px;left:50%;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap;font-size:clamp(14px,1.43vw,19.5px);font-weight:700;color:#171717}.bar-ticks{position:absolute;top:0;bottom:0;left:-43px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:11px;color:#6b7280;width:33px;pointer-events:none}.bar-xname{text-align:center;font-weight:700;font-size:15px;margin:12px 0 8px}.bar-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:13px 22px;margin-top:13px}.bar-legenditem{display:flex;align-items:center;gap:5px;font-size:14px}.bar-swatch{width:17px;height:17px;flex-shrink:0}.bar-hint{text-align:center;font-size:11px;color:#64748b;margin:10px 0 4px}
@@ -42,11 +42,59 @@
 .bubble-v8 .stage svg{background:#fff;display:block;cursor:zoom-out;border-radius:7px;box-shadow:0 3px 24px #0008}
 .bubble-v8 .viewnote{text-align:center;color:#e2e8f0;font-size:12px;margin-top:10px}
 
+
+/* v40: responsive, full-viewport dashboard. Browser permission is required for true fullscreen. */
+html,body{height:100%}
+body{overflow:hidden}
+.shell{width:100%;max-width:none;height:100dvh;min-height:0;margin:0;border-radius:0;border:0}
+.side{height:100%;overflow-y:auto}
+.main{display:flex;flex-direction:column;min-height:0;height:100%;padding:10px}
+#content{flex:1;min-height:0;display:flex;flex-direction:column}
+.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;margin:0 2px 8px;font-size:17px;font-weight:700;text-align:center}
+.dashboard-heading .dash-headname{flex:1;text-align:center}
+.screen-button{font:600 12px Arial,sans-serif;background:#fff;border:1px solid #b9c8da;border-radius:7px;padding:8px 10px;color:#233550;cursor:pointer;white-space:nowrap}
+.dash{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:9px}
+.dash>.panel{min-height:0;min-width:0;padding:7px;overflow:hidden;display:flex;flex-direction:column}
+.dash .bar-panel .bar-shell{flex:1;min-height:0;overflow:hidden;cursor:zoom-in;position:relative}
+.dash .bar-panel .bar-chart{transform-origin:top left;position:absolute;top:0;left:0}
+.dash .bar-hint,.dash .heat-hint,.dash .bubble-toolbar,.dash .bubble-status,.dash .legend-note,.dash .bubble-v8 .footnote{display:none!important}
+.dash .heat-shell{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.dash .heat-shell svg{display:block;width:100%;height:100%;max-height:100%;max-width:100%;object-fit:contain}
+.dash .bubble-v8{display:flex;flex-direction:column;flex:1;min-height:0}
+.dash .bubble-v8 .bubble-plot{flex:1;min-height:0;margin:0;padding:4px 6px;display:flex;flex-direction:column}
+.dash .bubble-v8 .heading{font-size:14px;flex:0 0 auto}
+.dash .bubble-v8 .subtitle{font-size:11px;margin:2px 0;flex:0 0 auto}
+.dash .bubble-v8 #bv8-vis{min-height:0;min-width:0;flex:1;display:flex;align-items:center;justify-content:center}
+.dash .bubble-v8 .bubble-plot svg{width:100%;height:100%;max-height:100%;object-fit:contain}
+.dash .bubble-v8 .bubble-viewer{position:fixed}
+.dash .tablewrap{flex:1;min-height:0;overflow:auto}
+.dash table{font-size:clamp(11px,1vw,13px)}
+.dash th,.dash td{padding:clamp(5px,.8vh,10px) 7px}
+/* All Dashboard quadrant titles match the scatterplot title at 14 CSS px. */
+.dash .panel h3{font-size:14px;line-height:18px;font-weight:700;margin:2px 0 5px;flex:0 0 auto}
+.dash .bar-panel .bar-chart-title{display:none}
+.dash .note{margin:3px 0 7px;font-size:11px}
+#content>.panel{flex:1;min-height:0;overflow:auto}
+@media(max-width:850px){body{overflow:auto}.shell{height:auto;min-height:100dvh}.main{height:auto;min-height:100dvh}.dash{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(340px,auto))}.dash>.panel{min-height:340px}}
+
+
+/* v41: intentionally minimal missing-data notification and reversible basic imputation */
+.missing-alert[hidden]{display:none!important}
+.missing-alert{border:1px solid #f3a5a5;border-left:4px solid #c92828;background:#fff5f5;border-radius:7px;padding:11px 9px;color:#962323;font-size:12px;line-height:1.45}
+.missing-alert strong{display:block;font-size:13px;margin-bottom:6px}
+.missing-alert #missing-summary{margin-bottom:8px}
+.missing-alert .impute-toggle{width:100%;padding:10px 8px;border:1px solid #b52727;border-radius:6px;background:#bf2d2d;color:white;font-weight:700;font-size:12px;cursor:pointer}
+.missing-alert .impute-toggle.is-active{background:#fff;color:#962323}
+.missing-alert .missing-legend{font-size:11px;margin-top:7px;color:#714242}
+.heat-missing-message{font:700 13px Arial,sans-serif;color:#b42323;text-align:center;padding:6px 8px;margin:4px 0;background:#fff4f3;border:1px solid #f4b9b6;border-radius:6px}
+.heat-impute-message{font:600 12px Arial,sans-serif;color:#166534;text-align:center;padding:5px 6px;margin:4px 0;background:#f0fdf4;border-radius:6px}
+.dash .heat-missing-message,.dash .heat-impute-message{font-size:10px;padding:2px;margin:2px 0}
 </style></head><body>
 <div class="shell"><aside class="side">
 <div style="font-weight:700;font-size:17px;line-height:1.35">Performance Portability Analytics</div>
-<div><label>Input</label><select id="input"><option value="excel">Excel file</option><option value="csv">CSV file (offline)</option><option value="manual">Manual Table</option></select><button id="choose" style="margin-top:8px">Choose data file...</button><input id="file" type="file" accept=".xlsx,.xls,.csv" hidden><div id="filename" class="help" style="margin-top:8px">test.xlsx — example loaded</div></div>
-<div><label>Select output</label><select id="output"><option value="all">All (2 × 2 Dashboard)</option><option value="heatmap">Heatmap</option><option value="bar" selected>Bar chart</option><option value="bubble">Bubble scatterplot</option></select></div>
+<div><label>Input</label><select id="input"><option value="excel">Excel file</option><option value="csv">CSV file (offline)</option><option value="manual">Manual Table</option></select><button id="choose" style="margin-top:8px">Choose data file...</button><input id="file" type="file" accept=".xlsx,.xls,.csv" hidden><div id="filename" class="help" style="margin-top:8px">Demo.xlsx — example loaded</div></div>
+<div id="missing-alert" class="missing-alert" hidden role="status" aria-live="polite"><strong>Missing efficiency values detected.</strong><div id="missing-summary">Empty cells are currently treated as zero. Try Basic Mean Imputation for a preliminary view.</div><button type="button" id="impute-toggle" class="impute-toggle">Basic Mean Imputation</button><div class="missing-legend">Only originally empty cells are replaced. * = estimated value.</div></div>
+<div><label>Select output</label><select id="output"><option value="all" selected>Dashboard</option><option value="heatmap">Heatmap</option><option value="bar">Bar chart</option><option value="bubble">Bubble scatterplot</option></select></div>
 <div class="export-section"><label for="export-format">Export Plot</label><select id="export-format" aria-label="Export current plot"><option value="">Choose format...</option><option value="pdf">PDF</option><option value="eps">EPS</option><option value="r">R / ggplot2 (.R)</option></select><button type="button" id="export-r" hidden>Download R script</button><button type="button" id="export-pdf" hidden>Download PDF</button><button type="button" id="export-eps" hidden>Download EPS</button><div id="export-status" class="help" aria-live="polite" style="margin-top:7px">Vector export of the selected Bar chart.</div></div>
 <div style="border-top:1px solid #d1d5db;padding-top:13px"><label>Customize Visualization</label><textarea id="prompt" rows="5" placeholder="Use the vibrant palette."></textarea><button id="apply" class="primary" style="margin-top:8px">Apply changes</button><button id="reset" style="margin-top:6px">Reset visualization</button><div id="feedback" class="help" style="margin-top:8px">Plot-related instructions only.</div></div>
 <div style="border-top:1px solid #d1d5db;padding-top:12px"><b style="font-size:12px">Session preservation</b><div id="storage" class="help">Checking...</div></div><div id="status" class="help" style="white-space:pre-wrap"></div>
@@ -54,12 +102,60 @@
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Enlarged visualization" hidden><div class="viewer-controls"><button id="fit" aria-pressed="true">Fit to screen</button><button id="original" aria-pressed="false">Original size</button><button id="close">Close ×</button></div><div class="viewer-surface" id="surface"><div class="viewer-stage" id="stage"></div></div><div class="viewer-hint">Click chart or background to close · Press Esc to close</div></div>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',KEY='ppa-v37-session';
-const sample={app:'BableStream',efficiencyType:'',models:['SYCL','Kokkos','RAJA','OpenMP','OpenACC'],platforms:['V100','A100','H100'],values:[[69,68,77],[62,65,81],[62,65,80],[69,64,40],[69,90,74]]};
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',KEY='ppa-v41-imputation-session';
+const sample={"app":"BableStream","efficiencyType":"Architectural","rankingTitle":"Euclidean Pareto Distance (EPD) Ranking Function","models":["SYCL","Kokkos","RAJA","OpenMP"],"platforms":["MI50","A100","H100","Xeon 6"],"values":[[69.0,68.0,77.0,70.0],[62.0,65.0,81.0,75.0],[62.0,70.0,80.0,68.0],[75.0,78.0,70.0,84.0]],"rawValues":[["69","68","77","70"],["62","65","81","75"],["62","70","80","68"],["75","78","70","84"]]};
 const set2=['#66c2a5','#fc8d62','#8da0cb','#e78ac3','#a6d854','#ffd92f','#e5c494','#b3b3b3'];
 const palettes={default:['#56b69e','#f28b62','#8298c5','#d078b6','#a4c64e'],vibrant:['#ef4444','#3b82f6','#10b981','#a855f7','#f59e0b'],blue:['#2563eb','#60a5fa','#1d4ed8','#38bdf8','#6366f1'],grayscale:['#374151','#6b7280','#9ca3af','#4b5563','#a3a3a3']};
 const defaults=()=>({palette:'default',font:12,scale:1,padding:1,grid:true,labels:true,legend:true,background:'white'});
-let data=sample,settings=defaults(),filename='test.xlsx — example loaded',storageOK=false,xlsxLoader=null;
+let data=sample,settings=defaults(),filename='Demo.xlsx — example loaded',storageOK=false,xlsxLoader=null;
+let originalData=JSON.parse(JSON.stringify(sample)),imputationActive=false;
+// An empty entry is zero numerically, but stays empty in rawValues for display/reset.
+function isBlankEntry(raw){return raw===null||raw===undefined||String(raw).trim()===''||/^NA$/i.test(String(raw).trim());}
+function normalizedDataset(source){
+ const copy=JSON.parse(JSON.stringify(source));
+ copy.values=copy.values.map(row=>row.map(v=>v===null?0:v));
+ return copy;
+}
+function missingCells(source=originalData){
+ const cells=[];
+ source.models.forEach((model,i)=>source.platforms.forEach((platform,j)=>{
+  if(isBlankEntry(source.rawValues?.[i]?.[j]))cells.push({i,j,model,platform});
+ }));
+ return cells;
+}
+function updateImputeControl(){
+ const missing=missingCells();const alert=$('missing-alert'),toggle=$('impute-toggle');
+ alert.hidden=missing.length===0;
+ if(!missing.length)return;
+ const unresolved=imputationActive?missing.filter(({i,j})=>isBlankEntry(data.rawValues[i][j])).length:missing.length;
+ $('missing-summary').textContent=imputationActive
+   ?`${missing.length-unresolved} of ${missing.length} empty cell(s) replaced by platform-wise means${unresolved?`; ${unresolved} remain zero because their platform has no nonempty entries`:''}. Estimated cells are marked *.`
+   :`${missing.length} empty cell(s) detected; currently treated numerically as zero. Basic Mean Imputation is an optional preliminary estimate.`;
+ toggle.textContent=imputationActive?'Reset Imputation':'Basic Mean Imputation';
+ toggle.classList.toggle('is-active',imputationActive);
+}
+function toggleImputation(){
+ if(imputationActive){data=normalizedDataset(originalData);imputationActive=false;}
+ else {
+  const working=normalizedDataset(originalData);
+  const observedMeans=originalData.platforms.map((_,j)=>{
+   const observed=originalData.models.map((_,i)=>({raw:originalData.rawValues?.[i]?.[j],value:originalData.values[i][j]}))
+     .filter(o=>!isBlankEntry(o.raw)&&Number.isFinite(o.value));
+   return observed.length?observed.reduce((sum,o)=>sum+o.value,0)/observed.length:null;
+  });
+  missingCells().forEach(({i,j})=>{
+   const mean=observedMeans[j];
+   if(mean===null)return; // No arithmetic mean exists; zero remains, with original blank marker.
+   const v=Math.max(0,Math.min(100,mean));
+   working.values[i][j]=v;
+   working.rawValues[i][j]='*'+Number(v.toFixed(5)).toString();
+  });
+  data=working;imputationActive=true;
+ }
+ closeViewer();status();updateImputeControl();render();save();
+}
+$('impute-toggle').addEventListener('click',toggleImputation);
+
 const fmt=(v,n=3)=>Number(v.toFixed(n)).toString(),percent=v=>fmt(v,2)+'%',color=i=>palettes[settings.palette][i%palettes[settings.palette].length];
 function efficiencyLabel(){const raw=String(data.efficiencyType||'').trim();if(!raw)return'Efficiency (%)';const normalized=raw.replace(/\s*\(%\)\s*$/,'').trim();if(!normalized)return'Efficiency (%)';return /\befficienc(?:y|ies)\b/i.test(normalized)?normalized+' (%)':normalized+' Efficiency (%)';}
 
@@ -70,20 +166,20 @@ function panel(parent,title,compact){const p=el(parent,'section','panel'+(compac
 function note(parent,text){el(parent,'p','note',text);}
 function valid(d){return !!(d&&typeof d.app==='string'&&Array.isArray(d.models)&&d.models.length>0&&d.models.length<=100&&Array.isArray(d.platforms)&&d.platforms.length>0&&d.platforms.length<=100&&Array.isArray(d.values)&&d.values.length===d.models.length&&d.values.every(r=>Array.isArray(r)&&r.length===d.platforms.length&&r.every(v=>v===null||(Number.isFinite(v)&&v>=0&&v<=100))));}
 function metrics(){return data.models.map((name,index)=>{const row=data.values[index];if(row.some(v=>v===null))return{name,index,complete:false};const vals=row.map(v=>v/100),A=vals.reduce((a,v)=>a+v,0)/vals.length,sd=Math.sqrt(vals.reduce((a,v)=>a+(v-A)**2,0)/vals.length),P=Math.max(0,Math.min(1,1-2*sd)),R=Math.max(0,Math.min(1,1-Math.hypot(1-A,1-P)/Math.sqrt(2)));return{name,index,complete:true,A,P,R};});}
-function save(){if(!storageOK)return;try{sessionStorage.setItem(KEY,JSON.stringify({data,settings,filename,output:$('output').value,prompt:$('prompt').value}));$('storage').textContent='Session saved automatically.';}catch(e){storageOK=false;$('storage').textContent='Session storage unavailable.';}}
-function status(){$('filename').textContent=filename;$('status').textContent=data.app+'\n'+data.models.length+' programming models (rows)\n'+data.platforms.length+' hardware platforms (columns)\n'+metrics().filter(v=>v.complete).length+' complete EPD profiles'+'\n'+efficiencyLabel();}
-function restore(){try{sessionStorage.setItem('ppa-check','1');sessionStorage.removeItem('ppa-check');storageOK=true;const raw=sessionStorage.getItem(KEY)||sessionStorage.getItem('ppa-v33-session')||sessionStorage.getItem('ppa-v25-session');if(raw){const s=JSON.parse(raw);if(valid(s.data))data=s.data;if(s.settings){settings={...defaults(),...s.settings};if(!palettes[settings.palette])settings.palette='default';}filename=String(s.filename||filename);if(['all','heatmap','bar','bubble'].includes(s.output))$('output').value=s.output;if(typeof s.prompt==='string')$('prompt').value=s.prompt;$('storage').textContent='Previous session restored.';}else $('storage').textContent='Automatic session saving enabled.';}catch(e){storageOK=false;$('storage').textContent='Storage unavailable in this browser.';}status();render();}
+function save(){if(!storageOK)return;try{sessionStorage.setItem(KEY,JSON.stringify({data,originalData,imputationActive,settings,filename,output:$('output').value,prompt:$('prompt').value}));$('storage').textContent='Session saved automatically.';}catch(e){storageOK=false;$('storage').textContent='Session storage unavailable.';}}
+function status(){$('filename').textContent=filename;$('status').textContent=data.app+'\n'+data.models.length+' programming models (rows)\n'+data.platforms.length+' hardware platforms (columns)\n'+metrics().filter(v=>v.complete).length+' complete EPD profiles'+'\n'+efficiencyLabel()+(missingCells().length?'\n'+missingCells().length+' originally empty cell(s) · '+(imputationActive?'basic mean applied':'treated as zero'):'');}
+function restore(){try{sessionStorage.setItem('ppa-check','1');sessionStorage.removeItem('ppa-check');storageOK=true;const raw=sessionStorage.getItem(KEY);if(raw){const s=JSON.parse(raw);if(valid(s.data))data=s.data;if(valid(s.originalData))originalData=s.originalData;else originalData=JSON.parse(JSON.stringify(data));imputationActive=!!s.imputationActive;if(s.settings){settings={...defaults(),...s.settings};if(!palettes[settings.palette])settings.palette='default';}filename=String(s.filename||filename);$('output').value='all';if(typeof s.prompt==='string')$('prompt').value=s.prompt;$('storage').textContent='Previous session restored.';}else $('storage').textContent='Automatic session saving enabled.';}catch(e){storageOK=false;$('storage').textContent='Storage unavailable in this browser.';}status();updateImputeControl();render();}
 function readXLSX(){if(window.XLSX)return Promise.resolve(window.XLSX);if(xlsxLoader)return xlsxLoader;xlsxLoader=new Promise((resolve,reject)=>{const urls=['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'];let i=0;function next(){if(i>=urls.length){reject(Error('Excel library unavailable. Connect to the Internet or import a CSV file instead.'));return;}const s=document.createElement('script');s.src=urls[i++];s.onload=()=>window.XLSX?resolve(window.XLSX):next();s.onerror=next;document.head.appendChild(s);}next();});return xlsxLoader;}
-function parseTable(label,getValue,maxR,maxC){const platforms=[],models=[];for(let c=1;c<=maxC;c++)if(label(1,c))platforms.push({c,name:label(1,c)});for(let r=2;r<=maxR;r++)if(label(r,0))models.push({r,name:label(r,0)});if(!models.length||!platforms.length)throw Error('Expected platforms from B2 and models from A3.');if(models.length>100||platforms.length>100)throw Error('Maximum table size 100 × 100.');const next={app:label(0,0)||'Application',efficiencyType:label(0,2),rankingTitle:label(0,5)||'Euclidean Pareto Distance (EPD) Ranking Function',models:models.map(m=>m.name),platforms:platforms.map(p=>p.name),values:models.map(m=>platforms.map(p=>getValue(m.r,p.c))),rawValues:models.map(m=>platforms.map(p=>label(m.r,p.c)))};if(!valid(next)||!next.values.some(row=>row.some(v=>v!==null)))throw Error('No valid efficiencies found.');return next;}
+function parseTable(label,getValue,maxR,maxC){const platforms=[],models=[];for(let c=1;c<=maxC;c++)if(label(1,c))platforms.push({c,name:label(1,c)});for(let r=2;r<=maxR;r++)if(label(r,0))models.push({r,name:label(r,0)});if(!models.length||!platforms.length)throw Error('Expected platforms from B2 and models from A3.');if(models.length>100||platforms.length>100)throw Error('Maximum table size 100 × 100.');const next={app:label(0,0)||'Application',efficiencyType:label(0,2),rankingTitle:label(0,5)||'Euclidean Pareto Distance (EPD) Ranking Function',models:models.map(m=>m.name),platforms:platforms.map(p=>p.name),values:models.map(m=>platforms.map(p=>getValue(m.r,p.c))),rawValues:models.map(m=>platforms.map(p=>label(m.r,p.c)))};if(!valid(next))throw Error('Invalid efficiency entries.');return next;}
 function numeric(q,percentFormatted=false){if(q===undefined||q===null||String(q).trim()==='')return null;let v=Number(q);if(!Number.isFinite(v)){const m=String(q).trim().match(/^\*?([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*%?$/);if(!m)return null;v=Number(m[1]);}if(percentFormatted)v*=100;return v>=0&&v<=100?v:null;}
 function csvRows(s){const rows=[];let row=[],field='',quoted=false;for(let i=0;i<s.length;i++){const c=s[i];if(quoted){if(c==='"'&&s[i+1]==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}else if(c==='"')quoted=true;else if(c===','){row.push(field);field='';}else if(c==='\r'||c==='\n'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(field);rows.push(row);row=[];field='';}else field+=c;}row.push(field);rows.push(row);return rows;}
 $('choose').addEventListener('click',()=>$('file').click());$('input').addEventListener('change',()=>{if($('input').value==='manual'){$('status').textContent='Manual Table is not yet implemented.';$('input').value='excel';return;}$('file').accept=$('input').value==='csv'?'.csv':'.xlsx,.xls';});
 $('output').addEventListener('change',()=>{closeViewer();render();save();});$('prompt').addEventListener('input',save);
-$('file').addEventListener('change',async()=>{const file=$('file').files?.[0];if(!file)return;$('status').textContent='Reading data file...';try{let next;if(file.name.toLowerCase().endsWith('.csv')){const rows=csvRows(await file.text());const label=(r,c)=>String(rows[r]?.[c]??'').trim();next=parseTable(label,(r,c)=>numeric(rows[r]?.[c]),rows.length-1,Math.max(0,...rows.map(r=>r.length))-1);}else{const X=await readXLSX(),wb=X.read(await file.arrayBuffer(),{type:'array',cellNF:true}),sh=wb.Sheets[wb.SheetNames[0]];if(!sh)throw Error('Worksheet not found.');const range=X.utils.decode_range(sh['!ref']||'A1'),cell=(r,c)=>sh[X.utils.encode_cell({r,c})],label=(r,c)=>{const q=cell(r,c);return q?String(q.w??q.v??'').trim():'';};next=parseTable(label,(r,c)=>{const q=cell(r,c);return q?numeric(q.v,String(q.z||'').includes('%')):null;},range.e.r,range.e.c);}data=next;filename=file.name;closeViewer();status();render();save();}catch(e){$('status').textContent='File error: '+e.message;}});
+$('file').addEventListener('change',async()=>{const file=$('file').files?.[0];if(!file)return;$('status').textContent='Reading data file...';try{let next;if(file.name.toLowerCase().endsWith('.csv')){const rows=csvRows(await file.text());const label=(r,c)=>String(rows[r]?.[c]??'').trim();next=parseTable(label,(r,c)=>numeric(rows[r]?.[c]),rows.length-1,Math.max(0,...rows.map(r=>r.length))-1);}else{const X=await readXLSX(),wb=X.read(await file.arrayBuffer(),{type:'array',cellNF:true}),sh=wb.Sheets[wb.SheetNames[0]];if(!sh)throw Error('Worksheet not found.');const range=X.utils.decode_range(sh['!ref']||'A1'),cell=(r,c)=>sh[X.utils.encode_cell({r,c})],label=(r,c)=>{const q=cell(r,c);return q?String(q.w??q.v??'').trim():'';};next=parseTable(label,(r,c)=>{const q=cell(r,c);return q?numeric(q.v,String(q.z||'').includes('%')):null;},range.e.r,range.e.c);}originalData=JSON.parse(JSON.stringify(next));data=normalizedDataset(originalData);imputationActive=false;filename=file.name;closeViewer();if(missingCells().length)$('output').value='heatmap';status();updateImputeControl();render();save();}catch(e){$('status').textContent='File error: '+e.message;}});
 function heatCell(raw, numericValue){
  const valueText=String(raw??'').trim();
  if(!valueText || /^NA$/i.test(valueText)){
-  return numericValue!==null&&Number.isFinite(numericValue)?{kind:'observed',value:numericValue,label:fmt(numericValue,2)+'%'}:{kind:'missing',value:null,label:''};
+  return{kind:'missing',value:null,label:''};
  }
  if(/^X$/i.test(valueText))return{kind:'structural',value:null,label:'X'};
  const match=valueText.match(/^(\*)?(\d+(?:\.\d+)?|\.\d+)\s*%?$/);
@@ -98,7 +194,9 @@ function heatColor(v){
  return'rgb('+[70,130,180].map(c=>Math.round(255*(1-v/100)+c*v/100)).join(',')+')';
 }
 function heatmap(parent,compact){
- const p=panel(parent,'',compact),rowCount=data.platforms.length,colCount=data.models.length;
+ const p=panel(parent,compact?data.app+' Heatmap':'',compact);
+ if(missingCells().length){el(p,'div',imputationActive?'heat-impute-message':'heat-missing-message',imputationActive?'Basic Mean Imputation applied · * = estimated':'Missing data detected · Basic Mean Imputation available');}
+ const rowCount=data.platforms.length,colCount=data.models.length;
  const cellW=Math.max(100,Math.min(124,820/Math.max(1,colCount)));
  const cellH=Math.max(46,Math.min(54,740/Math.max(1,rowCount)));
  const valueFont=24,labelFont=16, maxPlatform=Math.max(...data.platforms.map(v=>String(v).length*labelFont*.57));
@@ -106,9 +204,9 @@ function heatmap(parent,compact){
  const matrixW=cellW*colCount,matrixH=cellH*rowCount;
  const width=Math.ceil(left+matrixW+legendW+12),height=Math.ceil(top+matrixH+bottom);
  const shell=el(p,'div','heat-shell');shell.tabIndex=0;shell.setAttribute('role','button');shell.setAttribute('aria-label','Click to enlarge heatmap');
- const g=svg(shell,'svg',{xmlns:NS,width,height,viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':'Efficiency heatmap: '+data.app});
+ const g=svg(shell,'svg',{xmlns:NS,width,height,viewBox:compact?`0 44 ${width} ${height-44}`:`0 0 ${width} ${height}`,role:'img','aria-label':'Efficiency heatmap: '+data.app});
  svg(g,'rect',{width,height,fill:'#fff'});
- svg(g,'text',{x:left+matrixW/2,y:37,'font-size':23,'font-family':'Arial, sans-serif','font-weight':600,'text-anchor':'middle',fill:'#111'},data.app+' Heatmap');
+ if(!compact)svg(g,'text',{x:left+matrixW/2,y:37,'font-size':23,'font-family':'Arial, sans-serif','font-weight':600,'text-anchor':'middle',fill:'#111'},data.app+' Heatmap');
  svg(g,'text',{x:left+matrixW/2,y:79,'font-size':19.5,'font-weight':700,'text-anchor':'middle',fill:'#334155'},efficiencyLabel());
  data.models.forEach((model,j)=>svg(g,'text',{x:left+(j+.5)*cellW,y:top-16,'font-size':16,'font-weight':700,'text-anchor':'middle',fill:'#334155'},model));
  data.platforms.forEach((platform,i)=>{
@@ -134,7 +232,7 @@ function heatmap(parent,compact){
  shell.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openViewer('heatmap');}});
  el(p,'div','heat-hint','Click heatmap to enlarge · Fit to screen / Original size');
 }
-function bars(parent,compact){const p=panel(parent,'',compact);p.classList.add('bar-panel');const shell=el(p,'div','bar-shell');shell.tabIndex=0;shell.setAttribute('role','button');shell.setAttribute('aria-label','Open enlarged bar chart');const ch=el(shell,'div','bar-chart');ch.style.setProperty('--chart-width',(190*data.models.length+60)+'px');shell.addEventListener('click',()=>openViewer('bar'));shell.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openViewer('bar');}});el(ch,'div','bar-chart-title',data.app+' Bar Chart');const top=el(ch,'div','bar-toprow'),left=el(top,'div','bar-leftmargin');el(left,'div','bar-ytitle',efficiencyLabel());const area=el(top,'div'),models=el(area,'div','bar-models');models.style.setProperty('--models',data.models.length);const results=metrics();data.models.forEach((name,i)=>{const model=el(models,'div','bar-model'),head=el(model,'div','bar-modelhead');el(head,'div','bar-modelname',name);el(head,'div','bar-summary','Performance = '+(results[i].complete?percent(results[i].A*100):'N/A'));el(head,'div','bar-summary','Portability = '+(results[i].complete?percent(results[i].P*100):'N/A'));const plot=el(model,'div','bar-plotline');if(!settings.grid)plot.style.backgroundImage='none';if(i===0){const axis=el(plot,'div','bar-ticks');[100,80,60,40,20,0].forEach(t=>el(axis,'span','',t));}const row=el(plot,'div','bar-bars');data.platforms.forEach((platform,j)=>{const v=data.values[i][j];if(v===null)return;const rect=el(row,'div','bar-rect');rect.style.height=v/105*100+'%';rect.style.backgroundColor=set2[j%set2.length];rect.title=name+' / '+platform+': '+percent(v);if(settings.labels)el(rect,'span','bar-value',percent(v));});});el(ch,'div','bar-xname','Architectures');if(settings.legend){const legend=el(ch,'div','bar-legend');data.platforms.forEach((platform,j)=>{const item=el(legend,'span','bar-legenditem'),sw=el(item,'span','bar-swatch');sw.style.backgroundColor=set2[j%set2.length];el(item,'span','',platform);});}el(p,'div','bar-hint','Click chart to enlarge · Fit to screen / Original size');}
+function bars(parent,compact){const p=panel(parent,compact?data.app+' Bar Chart':'',compact);p.classList.add('bar-panel');const shell=el(p,'div','bar-shell');shell.tabIndex=0;shell.setAttribute('role','button');shell.setAttribute('aria-label','Open enlarged bar chart');const ch=el(shell,'div','bar-chart');ch.style.setProperty('--chart-width',(190*data.models.length+60)+'px');shell.addEventListener('click',()=>openViewer('bar'));shell.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openViewer('bar');}});el(ch,'div','bar-chart-title',data.app+' Bar Chart');const top=el(ch,'div','bar-toprow'),left=el(top,'div','bar-leftmargin');el(left,'div','bar-ytitle',efficiencyLabel());const area=el(top,'div'),models=el(area,'div','bar-models');models.style.setProperty('--models',data.models.length);const results=metrics();data.models.forEach((name,i)=>{const model=el(models,'div','bar-model'),head=el(model,'div','bar-modelhead');el(head,'div','bar-modelname',name);el(head,'div','bar-summary','Performance = '+(results[i].complete?percent(results[i].A*100):'N/A'));el(head,'div','bar-summary','Portability = '+(results[i].complete?percent(results[i].P*100):'N/A'));const plot=el(model,'div','bar-plotline');if(!settings.grid)plot.style.backgroundImage='none';if(i===0){const axis=el(plot,'div','bar-ticks');[100,80,60,40,20,0].forEach(t=>el(axis,'span','',t));}const row=el(plot,'div','bar-bars');data.platforms.forEach((platform,j)=>{const v=data.values[i][j];if(v===null)return;const rect=el(row,'div','bar-rect');rect.style.height=v/105*100+'%';rect.style.backgroundColor=set2[j%set2.length];rect.title=name+' / '+platform+': '+percent(v);if(settings.labels)el(rect,'span','bar-value',percent(v));});});el(ch,'div','bar-xname','Architectures');if(settings.legend){const legend=el(ch,'div','bar-legend');data.platforms.forEach((platform,j)=>{const item=el(legend,'span','bar-legenditem'),sw=el(item,'span','bar-swatch');sw.style.backgroundColor=set2[j%set2.length];el(item,'span','',platform);});}el(p,'div','bar-hint','Click chart to enlarge · Fit to screen / Original size');}
 const viewer=$('viewer'),stage=$('stage'),surface=$('surface');let mode='fit',naturalWidth=1010,naturalHeight=550,previousFocus=null,viewerKind='bar';
 function openViewer(kind='bar'){
  const source=kind==='heatmap'?document.querySelector('.heat-shell svg'):document.querySelector('.bar-shell .bar-chart');
@@ -808,10 +906,25 @@ function scatter(parent,compact,withRanking){
  });
 }
 
-function ranking(parent,compact){const p=panel(parent,'EPD Ranking',compact),all=metrics(),ranked=all.filter(v=>v.complete).sort((a,b)=>b.R-a.R);note(p,'Euclidean Pareto Distance ranking · '+efficiencyLabel());const table=el(el(p,'div','tablewrap'),'table'),head=el(el(table,'thead'),'tr');['Rank','Programming model','A','P','EPD R'].forEach(v=>el(head,'th','',v));const body=el(table,'tbody');[...ranked,...all.filter(v=>!v.complete)].forEach((v,i)=>{const row=el(body,'tr');[i<ranked.length?i+1:'—',v.name,v.complete?fmt(v.A):'N/A',v.complete?fmt(v.P):'N/A',v.complete?fmt(v.R):'N/A'].forEach(x=>el(row,'td','',x));});}
+function ranking(parent,compact){const p=panel(parent,'EPD Ranking',compact),all=metrics(),ranked=all.filter(v=>v.complete).sort((a,b)=>b.R-a.R);const table=el(el(p,'div','tablewrap'),'table'),head=el(el(table,'thead'),'tr');['Rank','Programming model','A','P','EPD R'].forEach(v=>el(head,'th','',v));const body=el(table,'tbody');[...ranked,...all.filter(v=>!v.complete)].forEach((v,i)=>{const row=el(body,'tr');[i<ranked.length?i+1:'—',v.name,v.complete?fmt(v.A):'N/A',v.complete?fmt(v.P):'N/A',v.complete?fmt(v.R):'N/A'].forEach(x=>el(row,'td','',x));});}
 function apply(value){const t=value.trim().toLowerCase(),next={...settings},changes=[];let m;if(!t)return'Enter a visualization instruction.';if(/\b(reset|restore defaults)\b/.test(t)){settings=defaults();render();save();return'Settings restored.';}if(/\b(bubble|bubbles|circle|circles)\b/.test(t)){if((m=t.match(/(\d+(?:\.\d+)?)\s*%\s*(smaller|larger|bigger)/))){next.scale*=m[2]==='smaller'?1-Number(m[1])/100:1+Number(m[1])/100;changes.push('bubble size');}else if(/\b(smaller|shrink|reduce)\b/.test(t)){next.scale*=.8;changes.push('bubble size');}else if(/\b(larger|bigger|increase)\b/.test(t)){next.scale*=1.2;changes.push('bubble size');}}if((m=t.match(/(?:font(?: size)?|text size|label font)\s*(?:to|of|=|:)?\s*(\d{1,2})/))){next.font=Math.max(8,Math.min(22,Number(m[1])));changes.push('scatterplot font size');}if(/\b(grid|gridlines|grid lines)\b/.test(t)){if(/\b(hide|remove|without|off|disable)\b/.test(t)){next.grid=false;changes.push('grid hidden');}else if(/\b(show|add|on|enable)\b/.test(t)){next.grid=true;changes.push('grid shown');}}if(/\b(labels|model names)\b/.test(t)){if(/\b(hide|remove|without)\b/.test(t)){next.labels=false;changes.push('labels hidden');}else if(/\b(show|enable)\b/.test(t)){next.labels=true;changes.push('labels shown');}}if(/\blegend\b/.test(t)){if(/\b(hide|remove|without)\b/.test(t)){next.legend=false;changes.push('legend hidden');}else if(/\b(show|enable)\b/.test(t)){next.legend=true;changes.push('legend shown');}}if(/\b(wider|zoom out)\b/.test(t)&&/\b(axis|axes|range|zoom)\b/.test(t)){next.padding=Math.min(3,next.padding*1.3);changes.push('expanded axes');}if(/\b(tighter|zoom in)\b/.test(t)&&/\b(axis|axes|range|zoom)\b/.test(t)){next.padding=Math.max(.6,next.padding*.8);changes.push('tighter axes');}if(/\b(grayscale|greyscale|monochrome)\b/.test(t)){next.palette='grayscale';changes.push('grayscale bubble palette');}else if(/\bblue\b/.test(t)&&/\b(color|palette|bubbles)\b/.test(t)){next.palette='blue';changes.push('blue bubble palette');}else if(/\b(vibrant|bright|colorful)\b/.test(t)){next.palette='vibrant';changes.push('vibrant bubble palette');}else if(/\b(default palette|default colors)\b/.test(t)){next.palette='default';changes.push('default palette');}if(/\bbackground\b/.test(t)){if(/\b(gray|grey)\b/.test(t)){next.background='gray';changes.push('gray scatterplot background');}else if(/\bwhite\b/.test(t)){next.background='white';changes.push('white scatterplot background');}}if(!changes.length)return'Request not applied. Try bubble size, grid, labels, legend or palette.';next.scale=Math.max(.1,Math.min(3,next.scale));settings=next;render();save();return'Applied: '+changes.join(', ')+'.';}
 $('apply').addEventListener('click',()=>{$('feedback').textContent=apply($('prompt').value);save();});$('reset').addEventListener('click',()=>{settings=defaults();$('prompt').value='';$('feedback').textContent='Settings restored.';closeViewer();render();save();});
-function render(){const c=$('content');c.replaceChildren();const active=['bar','heatmap','bubble'].includes($('output').value);$('export-pdf').disabled=!active;$('export-eps').disabled=!active;$('export-r').disabled=!active;$('export-format').disabled=!active;$('export-status').textContent=$('output').value==='heatmap'?'Heatmap: vector PDF, vector EPS, or editable R / ggplot2 script.':$('output').value==='bubble'?'Bubble scatterplot: PDF, EPS, or editable R / ggplot2 script (current bubble positions included).':active?'Bar chart: PDF, EPS, or editable R script.':'Select a single plot to enable export.';try{const mode=$('output').value;if(mode==='all'){const heading=el(c,'div','',data.app+' — Performance Portability Dashboard');heading.style.cssText='text-align:center;font-size:15px;font-weight:700;margin-bottom:12px';const grid=el(c,'div','dash');heatmap(grid,true);bars(grid,true);scatter(grid,true,false);ranking(grid,true);}else if(mode==='heatmap')heatmap(c,false);else if(mode==='bar')bars(c,false);else if(mode==='bubble')scatter(c,false,true);}catch(e){c.replaceChildren();el(c,'p','','Visualization error: '+e.message);}}
+// Dashboard bar chart: fit BOTH height and width into its quadrant, no clipping or horizontal scroll.
+let dashObserver=null;
+function fitDashboardBar(){
+ const outer=document.querySelector('.dash .bar-shell');const chart=outer?.querySelector('.bar-chart');if(!outer||!chart)return;
+ chart.style.transform='none';
+ const contentW=chart.offsetWidth, contentH=chart.offsetHeight;
+ const availableW=outer.clientWidth, availableH=outer.clientHeight;
+ if(!contentW||!contentH||!availableW||!availableH)return;
+ const factor=Math.min(availableW/contentW,availableH/contentH);
+ chart.style.transform=`scale(${Math.max(.05,factor)})`;
+ chart.style.left=Math.max(0,(availableW-contentW*factor)/2)+'px';
+ chart.style.top=Math.max(0,(availableH-contentH*factor)/2)+'px';
+}
+window.addEventListener('resize',()=>requestAnimationFrame(fitDashboardBar));
+document.addEventListener('fullscreenchange',()=>requestAnimationFrame(fitDashboardBar));
+function render(){const c=$('content');c.replaceChildren();const active=['bar','heatmap','bubble'].includes($('output').value);$('export-pdf').disabled=!active;$('export-eps').disabled=!active;$('export-r').disabled=!active;$('export-format').disabled=!active;$('export-status').textContent=$('output').value==='heatmap'?'Heatmap: vector PDF, vector EPS, or editable R / ggplot2 script.':$('output').value==='bubble'?'Bubble scatterplot: PDF, EPS, or editable R / ggplot2 script (current bubble positions included).':active?'Bar chart: PDF, EPS, or editable R script.':'Select a single plot to enable export.';try{const mode=$('output').value;if(mode==='all'){const heading=el(c,'div','dashboard-heading');el(heading,'div','dash-headname',data.app+' — Performance Portability Dashboard');const full=el(heading,'button','screen-button',document.fullscreenElement?'Exit full screen':'Full screen');full.type='button';full.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();full.textContent=document.fullscreenElement?'Exit full screen':'Full screen';}catch(error){full.textContent='Full screen unavailable';}});const grid=el(c,'div','dash');bars(grid,true);scatter(grid,true,false);heatmap(grid,true);ranking(grid,true);requestAnimationFrame(fitDashboardBar);}else if(mode==='heatmap')heatmap(c,false);else if(mode==='bar')bars(c,false);else if(mode==='bubble')scatter(c,false,true);}catch(e){c.replaceChildren();el(c,'p','','Visualization error: '+e.message);}}
 // --- Reproducible, self-contained R / ggplot2 export for the selected bar chart. ---
 function generateRScript(){
  const rq=v=>JSON.stringify(String(v));
@@ -1082,7 +1195,7 @@ function heatRScript(){
  const v=x=>JSON.stringify(String(x)),vec=a=>'c('+a.map(v).join(', ')+')';
  const name=v(data.app),type=v(data.efficiencyType||''),mods=vec(data.models),plats=vec(data.platforms);
  const raw=data.models.flatMap((_,i)=>data.platforms.map((__,j)=>{
-  const z=data.rawValues?.[i]?.[j];return z===null||z===undefined||String(z).trim()===''?(data.values[i][j]===null?'':String(data.values[i][j])):String(z);
+  const z=data.rawValues?.[i]?.[j];return z===null||z===undefined?'':String(z);
  }));
  const rawVec=vec(raw);
  return String.raw`# Performance Portability Analytics — editable heatmap (ggplot2)
